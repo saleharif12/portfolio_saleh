@@ -95,11 +95,11 @@ export const TRANSLATIONS = {
           id: 4,
           title: "APIs, Backends & Servers",
           description:
-            "Robust RESTful APIs & real-time WebSockets using PHP (Laravel) and Node.js with MySQL and server management (Hostinger & VPS).",
+            "Robust RESTful APIs & real-time WebSockets using PHP (Laravel) and Node.js with MySQL, and cloud/server management (AWS, Hostinger, Bluehost & VPS).",
           bullets: [
             "Robust RESTful APIs & real-time WebSockets architecture",
             "Relational database schema design & query optimization (MySQL)",
-            "Production server deployment & hosting setup (Hostinger & VPS)",
+            "Production server deployment & cloud infrastructure (AWS, Hostinger, Bluehost & VPS)",
           ],
         },
       ],
@@ -404,11 +404,11 @@ export const TRANSLATIONS = {
           id: 4,
           title: "واجهات البرمجة، الخوادم وإدارة السيرفرات",
           description:
-            "هندسة وبناء واجهات برمجية RESTful و WebSockets قوية بـ PHP (Laravel) و Node.js، مع قواعد بيانات MySQL/NoSQL، وإدارة وتهيئة السيرفرات والاستضافات (Hostinger & VPS).",
+            "هندسة وبناء واجهات برمجية RESTful و WebSockets قوية بـ PHP (Laravel) و Node.js، مع قواعد بيانات MySQL، وإدارة وتهيئة السيرفرات السحابية والاستضافات (AWS, Hostinger, Bluehost & VPS).",
           bullets: [
             "تصميم وتوثيق واجهات برمجية معيارية (REST APIs & WebSockets)",
             "هيكلة وتحسين أداء قواعد البيانات العلائقية (MySQL)",
-            "إدارة وتهيئة خوادم الإنتاج والاستضافات (Hostinger & Cloud Deployments)",
+            "إدارة وتهيئة خوادم الإنتاج والبيئات السحابية (AWS, Hostinger, Bluehost & Cloud Deployments)",
           ],
         },
       ],

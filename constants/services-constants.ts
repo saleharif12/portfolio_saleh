@@ -41,12 +41,12 @@ export const SERVICES: Service[] = [
     id: 4,
     title: "APIs, Backends & Servers",
     description:
-      "Robust RESTful APIs & real-time WebSockets using PHP (Laravel) and Node.js with MySQL and server management (Hostinger & VPS).",
+      "Robust RESTful APIs & real-time WebSockets using PHP (Laravel) and Node.js with MySQL, and cloud/server management (AWS, Hostinger, Bluehost & VPS).",
     icon: "/assets/logos/javascript.svg",
     bullets: [
       "Robust RESTful APIs & real-time WebSockets architecture",
       "Relational database schema design & query optimization (MySQL)",
-      "Production server deployment & hosting setup (Hostinger & VPS)",
+      "Production server deployment & cloud infrastructure (AWS, Hostinger, Bluehost & VPS)",
     ],
   },
 ];
