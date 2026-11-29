@@ -9,7 +9,7 @@ export const TRANSLATIONS = {
       work: "Work",
       contact: "Contact",
       resume: "Resume ↗",
-      hireMe: "Hire Me",
+      hireMe: "Let's Collaborate",
     },
     hero: {
       availableBadge: "Available for new projects",
@@ -20,14 +20,14 @@ export const TRANSLATIONS = {
       crafting: "crafting",
       flipWords: ["Scalable", "Modern", "Reliable"],
       subheading: "web & mobile applications.",
-      hireMe: "Hire Me",
+      hireMe: "Let's Collaborate",
       viewWork: "View My Work",
       scroll: "Scroll",
       terminal: {
         title: "software-engineer",
         comment: "// Developer Profile",
         status: "Production Ready · Available for Hire",
-        hireAction: "hire()",
+        hireAction: "collaborate()",
       },
     },
     about: {
@@ -35,18 +35,18 @@ export const TRANSLATIONS = {
       heading: "Engineering Scalable Products with",
       headingAccent: "Purpose.",
       whoIAm: "Who I Am",
-      location: "Karachi, Pakistan (Remote Worldwide)",
+      location: "Aden, Yemen (Remote)",
       bioP1:
-        "I'm a Software Engineer & Full Stack Developer with 5+ years of experience designing and shipping production-grade web and mobile applications. I lead with clean architecture, sharp problem-solving and a deep care for the user experience.",
+        "I'm a versatile Software Engineer & Full Stack Developer with 2+ years of professional experience crafting high-performance web platforms, mobile applications, and managing cloud server infrastructure. I engineer robust solutions with Clean Architecture, creative problem-solving, and a deep dedication to refined UI/UX design.",
       bioP2:
-        "From Front-End Developer to Junior Team Lead, and now Software Engineer at Getweys, I've led teams, mentored developers, and contributed to architecture decisions that kept codebases scalable and maintainable.",
+        "Currently, I engineer software and cloud systems at Balfaqih Security Solutions, leading full-stack development, server operations, and deploying scalable architectures built for enterprise stability and seamless user journeys.",
       startProject: "Start a project",
       seePastWork: "See past work",
       downloadCv: "Download CV",
       toolkit: "My Toolkit",
       stats: [
-        { value: "5+", label: "Years building products" },
-        { value: "20+", label: "Shipped projects" },
+        { value: "3+", label: "Years building products" },
+        { value: "4+", label: "Shipped projects" },
         { value: "1k+", label: "End users served" },
         { value: "40%", label: "Avg. productivity lift" },
       ],
@@ -188,14 +188,14 @@ export const TRANSLATIONS = {
       activeBadge: "Active",
       items: [
         {
-          title: "Software Engineer",
-          job: "Getweys · Karachi",
-          date: "2023 - Present",
+          title: "Software Engineer & Full Stack Developer",
+          job: "Balfaqih Security Solutions · Aden",
+          date: "2024 - Present",
           contents: [
-            "Designing and delivering scalable web applications using React, Next.js and Node.js.",
-            "Leading cross-functional collaboration and shipping projects ahead of deadlines.",
-            "Contributing to architecture decisions that keep codebases scalable and maintainable.",
-            "Mentoring and upskilling team members, lifting overall productivity and code quality.",
+            "Architecting and delivering scalable mobile apps and web platforms with Flutter, Next.js and Node.js.",
+            "Managing cloud server infrastructure, database performance, and DevOps deployment pipelines.",
+            "Applying Clean Architecture, SOLID principles, and innovative problem-solving across all systems.",
+            "Crafting intuitive UI/UX experiences with micro-interactions, responsive design, and enterprise reliability.",
           ],
         },
         {
@@ -267,7 +267,7 @@ export const TRANSLATIONS = {
       directDetails: "Direct Details",
       emailLabel: "Email",
       locationLabel: "Location",
-      locationValue: "Karachi, Pakistan (Remote Worldwide)",
+      locationValue: "Aden, Yemen (Remote)",
       availabilityLabel: "Availability",
       availabilityValue: "Open for full-time contracts & remote teams",
       form: {
@@ -295,7 +295,7 @@ export const TRANSLATIONS = {
     footer: {
       bio: "Building scalable web & mobile products with care. Reach out at",
       allRightsReserved: "All rights reserved.",
-      karachiTime: "Karachi Local Time",
+      karachiTime: "Aden Local Time (UTC+3)",
       availableForContracts: "Available for worldwide contracts",
     },
     ui: {
@@ -305,7 +305,7 @@ export const TRANSLATIONS = {
         title: "Saleh Arif",
         role: "Software Engineer & Full Stack Developer",
         status: "Available for worldwide contracts",
-        hireMe: "Hire Me",
+        hireMe: "Let's Collaborate",
         cv: "CV ↗",
       },
     },
@@ -318,7 +318,7 @@ export const TRANSLATIONS = {
       work: "أعمالي",
       contact: "تواصل معي",
       resume: "السيرة الذاتية ↗",
-      hireMe: "وظّفني",
+      hireMe: "لنتعاون معاً",
     },
     hero: {
       availableBadge: "متاح للمشاريع الجديدة",
@@ -329,14 +329,14 @@ export const TRANSLATIONS = {
       crafting: "أبتكر وأبني",
       flipWords: ["حلولاً قابلة للتوسع", "تطبيقات عصرية", "أنظمة فائقة الأداء"],
       subheading: "مواقع وتطبيقات استثنائية.",
-      hireMe: "وظّفني",
+      hireMe: "لنتعاون معاً",
       viewWork: "شاهد أعمالي",
       scroll: "مرر للأسفل",
       terminal: {
         title: "مهندس_ومطور_متكامل",
         comment: "// بروفايل المطور البرمجي",
-        status: "جاهز للإنتاج · متاح للتوظيف العالمي",
-        hireAction: "وظّفني()",
+        status: "جاهز للإنتاج · متاح للتوظيف والتعاقد",
+        hireAction: "لنتعاون_معاً()",
       },
     },
     about: {
@@ -344,18 +344,18 @@ export const TRANSLATIONS = {
       heading: "هندسة برمجيات وتطبيقات متكاملة بـ",
       headingAccent: "أعلى معايير الإتقان.",
       whoIAm: "من أنا",
-      location: "كراتشي، باكستان (عمل عن بُعد عالمياً)",
+      location: "عدن، اليمن",
       bioP1:
-        "أنا مهندس برمجيات ومطور Full Stack مواقع وتطبيقات بخبرة تزيد عن 5 سنوات في تصميم وتطوير مواقع الويب وتطبيقات الموبايل المهيأة للإنتاج الفعلي. أركز دائماً على الكود النظيف، المعمارية الهندسية المتينة (Clean Architecture)، وحل المشكلات البرمجية المعقدة باحترافية وسرعة أداء فائقة.",
+        "أنا مهندس برمجيات ومطور Full Stack مواقع وتطبيقات، أمتلك خبرة عملية تمتد لـ سنتين في بناء وتطوير تطبيقات الموبايل والمواقع الإلكترونية المتكاملة، وإدارة السيرفرات والبنى التحتية. أركز في عملي على المعمارية النظيفة (Clean Architecture)، حل المشكلات البرمجية المعقدة، وابتكار أفكار وحلول إبداعية مع شغف كبير بتصميم وتجربة وواجهة المستخدم (UI/UX) وسرعة الأداء العالية.",
       bioP2:
-        "تدرجت في مسيرتي من مطور واجهات أمامية (Front-End) إلى قائد فريق تقني واعد (Team Lead)، والآن أعمل مهندس برمجيات في Getweys، حيث قُدت فرق عمل، وأشرفت على توجيه المطورين، وساهمت في وضع المعماريات البرمجية التي تضمن قابلية التوسع والصيانة طويلة الأمد.",
+        "حالياً، أعمل كمهندس برمجيات ومطور مع شركة بلفقيه للحلول الأمنية (Balfaqih Security Solutions)، حيث أقوم بتطوير وهندسة الأنظمة والتطبيقات، وإدارة السيرفرات السحابية، وبناء معماريات برمجية متينة تضمن استقرار وتوسع المنتجات الرقمية بأعلى معايير الإتقان.",
       startProject: "ابدأ مشروعك معي",
       seePastWork: "شاهد مشاريعي السابقة",
       downloadCv: "تحميل السيرة الذاتية",
       toolkit: "حقيبتي التقنية وأدواتي",
       stats: [
-        { value: "+5", label: "سنوات خبرة في بناء المنتجات" },
-        { value: "+20", label: "مشروعاً ناجحاً تم إطلاقه" },
+        { value: "+3", label: "سنوات خبرة في بناء المنتجات" },
+        { value: "+4", label: "مشاريع ناجحة تم إطلاقها" },
         { value: "+1k", label: "مستخدم يستفيد من تطبيقاتي" },
         { value: "40%", label: "متوسط رفع إنتاجية وكفاءة الفرق" },
       ],
@@ -497,14 +497,14 @@ export const TRANSLATIONS = {
       activeBadge: "العمل الحالي",
       items: [
         {
-          title: "مهندس برمجيات",
-          job: "Getweys · كراتشي",
-          date: "2023 - حتى الآن",
+          title: "مهندس برمجيات ومطور Full Stack",
+          job: "بلفقيه للحلول الأمنية · عدن",
+          date: "2024 - حتى الآن",
           contents: [
-            "تصميم وتطوير تطبيقات ويب قابلة للتوسع باستخدام React و Next.js و Node.js.",
-            "قيادة التعاون بين الفرق المتعددة وتسليم المشاريع المعقدة قبل المواعيد المحددة.",
-            "المساهمة في القرارات المعمارية التي تحافظ على نظافة الكود وسهولة صيانته وتوسعته.",
-            "تدريب وتوجيه المطورين الجدد لرفع الإنتاجية العامة ومستوى جودة المراجعات البرمجية.",
+            "تطوير وبناء تطبيقات الموبايل والويب المتكاملة وإدارة السيرفرات والبنى التحتية السحابية.",
+            "تطبيق مبادئ المعمارية النظيفة (Clean Architecture) وأنماط MVVM و SOLID لضمان سهولة الصيانة والتوسع.",
+            "بناء واجهات برمجية آمنة REST APIs وهندسة قواعد البيانات مع التركيز على تجربة وواجهة المستخدم (UI/UX).",
+            "حل المشكلات التقنية المعقدة وابتكار حلول برمجية متقدمة في بيئات الإنتاج الفعلية.",
           ],
         },
         {
@@ -576,9 +576,9 @@ export const TRANSLATIONS = {
       directDetails: "قنوات التواصل المباشر",
       emailLabel: "البريد الإلكتروني",
       locationLabel: "الموقع الجغرافي",
-      locationValue: "كراتشي، باكستان (متاح للعمل عن بُعد عالمياً)",
+      locationValue: "عدن، اليمن",
       availabilityLabel: "حالة التوفر",
-      availabilityValue: "متاح لعقود العمل الكامل والفرق العالمية",
+      availabilityValue: "متاح لعقود العمل والمشاريع",
       form: {
         name: "اسمك الكريم",
         namePlaceholder: "محمد الأحمد",
@@ -604,8 +604,8 @@ export const TRANSLATIONS = {
     footer: {
       bio: "أبني منتجات ويب وموبايل استثنائية وقابلة للتوسع بأعلى معايير الإتقان. تواصل معي عبر",
       allRightsReserved: "جميع الحقوق محفوظة.",
-      karachiTime: "التوقيت المحلي لكراتشي",
-      availableForContracts: "متاح للتعاقد والمشاريع العالمية",
+      karachiTime: "التوقيت المحلي لعدن (UTC+3)",
+      availableForContracts: "متاح للتعاقد وبدء المشاريع",
     },
     ui: {
       backToTop: "العودة للأعلى",
@@ -613,8 +613,8 @@ export const TRANSLATIONS = {
       brandBadge: {
         title: "صالح عارف",
         role: "مهندس برمجيات ومطور Full Stack (مواقع وتطبيقات)",
-        status: "متاح للمشاريع والعقود العالمية",
-        hireMe: "وظّفني",
+        status: "متاح للمشاريع والعقود",
+        hireMe: "لنتعاون معاً",
         cv: "السيرة الذاتية ↗",
       },
     },

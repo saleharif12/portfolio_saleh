@@ -10,8 +10,8 @@ export const LocalTime: FC = () => {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      const formatted = new Intl.DateTimeFormat(isAr ? "ar-PK" : "en-US", {
-        timeZone: "Asia/Karachi",
+      const formatted = new Intl.DateTimeFormat(isAr ? "ar-YE" : "en-US", {
+        timeZone: "Asia/Aden",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -36,7 +36,7 @@ export const LocalTime: FC = () => {
           {t.footer.availableForContracts}
         </span>
         <span className="font-mono text-neutral-400 text-[11px] tabular-nums mt-0.5">
-          {time ? `${time} (PKT / UTC+5)` : isAr ? "جارٍ التحديث..." : "Loading..."}
+          {time ? `${time} (${isAr ? "عدن" : "Aden"} / UTC+3)` : isAr ? "جارٍ التحديث..." : "Loading..."}
         </span>
       </div>
     </div>

@@ -82,23 +82,41 @@ export const Footer: FC = () => {
               {t.footer.bio}
             </p>
 
-            {/* Modern Interactive Copy-to-Clipboard Email Capsule */}
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="mt-5 group inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs sm:text-sm text-neutral-200 backdrop-blur-md transition-all duration-300 hover:border-mint/50 hover:bg-white/[0.08] hover:shadow-[0_0_25px_rgba(87,219,150,0.2)] cursor-pointer"
-              title="Click to copy email address"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/10 text-mint text-xs">
-                ✉
-              </span>
-              <span className="font-mono text-white underline underline-offset-4 decoration-white/25 group-hover:decoration-mint transition-colors">
-                {CONTACT_EMAIL}
-              </span>
-              <span className="rounded-lg border border-white/10 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-300 uppercase tracking-wider group-hover:text-mint group-hover:border-mint/40 transition-colors">
-                {isAr ? "نسخ" : "Copy"}
-              </span>
-            </button>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {/* Modern Interactive Copy-to-Clipboard Email Capsule */}
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm text-neutral-200 backdrop-blur-md transition-all duration-300 hover:border-mint/50 hover:bg-white/[0.08] hover:shadow-[0_0_25px_rgba(87,219,150,0.2)] cursor-pointer"
+                title="Click to copy email address"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/10 text-mint text-xs">
+                  ✉
+                </span>
+                <span className="font-mono text-white underline underline-offset-4 decoration-white/25 group-hover:decoration-mint transition-colors">
+                  {CONTACT_EMAIL}
+                </span>
+                <span className="rounded-lg border border-white/10 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-300 uppercase tracking-wider group-hover:text-mint group-hover:border-mint/40 transition-colors">
+                  {isAr ? "نسخ" : "Copy"}
+                </span>
+              </button>
+
+              {/* Direct WhatsApp Chat Capsule */}
+              <a
+                href="https://wa.me/967781976893"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-2xl border border-mint/20 bg-mint/[0.06] px-3.5 py-2 text-xs sm:text-sm text-white backdrop-blur-md transition-all duration-300 hover:border-mint/60 hover:bg-mint/15 hover:shadow-[0_0_20px_rgba(87,219,150,0.3)]"
+                title="Chat directly on WhatsApp"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-mint/20 text-mint">
+                  <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8.01 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 13.99C16.32 13.86 15.12 13.27 14.89 13.19C14.67 13.11 14.51 13.06 14.34 13.31C14.18 13.56 13.71 14.11 13.56 14.27C13.42 14.44 13.27 14.46 13.03 14.34C12.78 14.21 11.98 13.95 11.04 13.11C10.3 12.45 9.8 11.64 9.66 11.39C9.51 11.14 9.64 11.02 9.77 10.89C9.88 10.78 10.02 10.6 10.14 10.45C10.27 10.31 10.31 10.2 10.39 10.04C10.47 9.87 10.43 9.73 10.37 9.61C10.31 9.49 9.84 8.32 9.64 7.85C9.45 7.39 9.25 7.45 9.11 7.44C8.97 7.44 8.81 7.44 8.65 7.44L8.53 7.33Z"/>
+                  </svg>
+                </span>
+                <span className="font-medium text-xs">WhatsApp</span>
+              </a>
+            </div>
           </div>
 
           {/* Right Column: Live Clock Status Card & Social Connect */}
@@ -151,7 +169,7 @@ export const Footer: FC = () => {
           </ul>
 
           <div className="text-[11px] text-neutral-500 font-mono">
-            {isAr ? "كراتشي · متاح عالمياً" : "Karachi · Worldwide Remote"}
+            {isAr ? "عدن، اليمن" : "Aden, Yemen"}
           </div>
         </div>
 

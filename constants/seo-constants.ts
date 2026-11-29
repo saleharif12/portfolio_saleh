@@ -47,14 +47,15 @@ export const SITE_KEYWORDS = [
   "Freelance Developer",
   "Hire Software Engineer",
   HERO_LOCATION,
-  "Pakistan",
+  "Yemen",
+  "Aden",
   "Remote Developer",
 ];
 
-export const HOME_TITLE = `${HERO_NAME} | ${HERO_ROLE} & Next.js Developer`;
+export const HOME_TITLE = `${HERO_NAME} | ${HERO_ROLE} & Full Stack Developer`;
 
 export const HOME_DESCRIPTION =
-  "Software Engineer in Karachi building scalable web, mobile and API products with React, Next.js and Node.js. Open to freelance and contract work.";
+  "Software Engineer & Full Stack Developer in Aden, Yemen building scalable web, mobile and API products with Flutter, React, Next.js and Node.js. Open to freelance and contract work worldwide.";
 
 export const ADMIN_TITLE = "Contact submissions";
 

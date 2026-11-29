@@ -23,36 +23,44 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined
 );
 
-const STORAGE_KEY = "portfolio_language";
+const SESSION_KEY = "portfolio_session_lang";
 
 export const LanguageProvider: FC<{ children: ReactNode }> = ({
   children,
 }) => {
+  // Always initialize strictly with English ("en")
   const [lang, setLangState] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read saved language preference or browser preference
-    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-    if (saved === "ar" || saved === "en") {
-      setLangState(saved);
-      document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
-      document.documentElement.lang = saved;
-    } else {
-      // Default to English, but check if user browser is Arabic
-      const browserLang = navigator.language.startsWith("ar") ? "ar" : "en";
-      if (browserLang === "ar") {
+    // Purge any persistent local storage from older versions
+    try {
+      localStorage.removeItem("portfolio_language");
+      localStorage.removeItem("portfolio_lang");
+      localStorage.removeItem("portfolio_user_lang_v3");
+    } catch {}
+
+    // Check if user explicitly switched language during THIS current active browser session
+    try {
+      const sessionSaved = sessionStorage.getItem(SESSION_KEY) as Language | null;
+      if (sessionSaved === "ar") {
         setLangState("ar");
         document.documentElement.dir = "rtl";
         document.documentElement.lang = "ar";
+        return;
       }
-    }
-    setMounted(true);
+    } catch {}
+
+    // Guarantee English default for all initial loads
+    setLangState("en");
+    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "en";
   }, []);
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem(STORAGE_KEY, newLang);
+    try {
+      sessionStorage.setItem(SESSION_KEY, newLang);
+    } catch {}
     document.documentElement.dir = newLang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = newLang;
   };

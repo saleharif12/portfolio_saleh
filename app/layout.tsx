@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     description: SITE_TAGLINE,
     images: OG_IMAGES,
   },
+  other: {
+    google: "notranslate",
+  },
   category: "technology",
   ...(GOOGLE_SITE_VERIFICATION
     ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
@@ -86,7 +89,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${funnelDisplay.variable} h-full antialiased`}
+      className={`${funnelDisplay.variable} h-full antialiased notranslate`}
+      translate="no"
       suppressHydrationWarning
     >
       <body

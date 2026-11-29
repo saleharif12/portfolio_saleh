@@ -10,29 +10,31 @@ const DART_CODE_LINES = [
   { num: 2, type: 'constructor' },
   { num: 3, key: 'name', val: "'Saleh Arif'", type: 'property' },
   { num: 4, key: 'role', val: "'Software Engineer & Full Stack Developer'", type: 'property' },
-  { num: 5, key: 'experience', val: "'5+ years building products'", type: 'property' },
-  { num: 6, key: 'location', val: "'Karachi (Remote Worldwide)'", type: 'property' },
-  { num: 7, key: 'stack', type: 'array-start' },
-  { num: 8, items: ["'Flutter'", "'React'", "'Next.js'"], type: 'array-items' },
-  { num: 9, items: ["'Node.js'", "'TypeScript'", "'Tailwind'"], type: 'array-items' },
-  { num: 10, type: 'array-end' },
-  { num: 11, key: 'available', val: 'true', type: 'boolean' },
-  { num: 12, key: 'craft', type: 'method' },
-  { num: 13, type: 'close' },
+  { num: 5, key: 'company', val: "'Balfaqih Security Solutions'", type: 'property' },
+  { num: 6, key: 'experience', val: "'3+ years building products'", type: 'property' },
+  { num: 7, key: 'location', val: "'Aden, Yemen'", type: 'property' },
+  { num: 8, key: 'stack', type: 'array-start' },
+  { num: 9, items: ["'Flutter'", "'React'", "'Next.js'"], type: 'array-items' },
+  { num: 10, items: ["'Node.js'", "'Clean Architecture'", "'Servers'"], type: 'array-items' },
+  { num: 11, type: 'array-end' },
+  { num: 12, key: 'available', val: 'true', type: 'boolean' },
+  { num: 13, key: 'craft', type: 'method' },
+  { num: 14, type: 'close' },
 ];
 
 const RAW_DART_CODE = `// Developer Profile
 final engineer = Developer(
   name: 'Saleh Arif',
   role: 'Software Engineer & Full Stack Developer',
-  experience: '5+ years building products',
-  location: 'Karachi (Remote Worldwide)',
+  company: 'Balfaqih Security Solutions',
+  experience: '3+ years building products',
+  location: 'Aden, Yemen',
   stack: const [
     'Flutter', 'React', 'Next.js',
-    'Node.js', 'TypeScript', 'Tailwind',
+    'Node.js', 'Clean Architecture', 'Servers',
   ],
   available: true,
-  craft: () => 'Scalable & Modern Web/Mobile Apps',
+  craft: () => 'Scalable Apps, Servers & Refined UI/UX',
 );`;
 
 export const HeroTerminal: FC = () => {

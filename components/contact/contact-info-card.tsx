@@ -11,13 +11,16 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
   href,
   copyText,
 }) => {
-  const handleClick = (e: MouseEvent) => {
+  const handleCopyClick = (e: MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
     if (copyText) {
-      e.preventDefault();
       navigator.clipboard?.writeText(copyText);
       showToast(`${label} copied to clipboard! ✓`);
     }
   };
+
+  const isExternal = href?.startsWith("http");
 
   const body = (
     <>
@@ -33,15 +36,17 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
         </p>
       </div>
       {copyText && (
-        <span
+        <button
+          type="button"
+          onClick={handleCopyClick}
           title="Click to copy"
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 border border-white/10 text-white/50 group-hover:bg-white/15 group-hover:text-white transition-colors shrink-0"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 border border-white/10 text-white/50 hover:bg-white/20 hover:text-white transition-colors shrink-0 cursor-pointer"
         >
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <rect width="14" height="14" x="8" y="8" rx="2" ry="2" strokeWidth="2" />
             <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" strokeWidth="2" />
           </svg>
-        </span>
+        </button>
       )}
     </>
   );
@@ -49,11 +54,12 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
   const className =
     "glass gradient-border flex items-center gap-4 p-4 md:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.05]";
 
-  if (href || copyText) {
+  if (href) {
     return (
       <a
-        href={href || "#"}
-        onClick={handleClick}
+        href={href}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
         className={`${className} group cursor-pointer`}
       >
         {body}
@@ -61,5 +67,12 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
     );
   }
 
-  return <div className={className}>{body}</div>;
+  return (
+    <div
+      onClick={copyText ? (e) => handleCopyClick(e) : undefined}
+      className={`${className} ${copyText ? "group cursor-pointer" : ""}`}
+    >
+      {body}
+    </div>
+  );
 };

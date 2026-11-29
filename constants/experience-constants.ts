@@ -2,14 +2,14 @@ import { type Experience } from "@/types/portfolio-types";
 
 export const EXPERIENCES: Experience[] = [
   {
-    title: "Software Engineer",
-    job: "Getweys · Karachi",
-    date: "2023 - Present",
+    title: "Software Engineer & Full Stack Developer",
+    job: "Balfaqih Security Solutions · Aden",
+    date: "2024 - Present",
     contents: [
-      "Designing and delivering scalable web applications using React, Next.js and Node.js.",
-      "Leading cross-functional collaboration and shipping projects ahead of deadlines.",
-      "Contributing to architecture decisions that keep codebases scalable and maintainable.",
-      "Mentoring and upskilling team members, lifting overall productivity and code quality.",
+      "Architecting and delivering scalable mobile apps and web platforms with Flutter, Next.js and Node.js.",
+      "Managing cloud server infrastructure, database performance, and DevOps deployment pipelines.",
+      "Applying Clean Architecture, SOLID principles, and innovative problem-solving across all systems.",
+      "Crafting intuitive UI/UX experiences with micro-interactions, responsive design, and enterprise reliability.",
     ],
   },
   {

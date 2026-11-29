@@ -13,10 +13,11 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  // Extract number and suffix
-  const match = value.match(/^(\d+)(.*)$/);
-  const targetNum = match ? parseInt(match[1], 10) : null;
-  const suffix = match ? match[2] : "";
+  // Extract optional prefix, number and suffix
+  const match = value.match(/^([+~]?\s*)(\d+)(.*)$/);
+  const prefix = match ? match[1] : "";
+  const targetNum = match ? parseInt(match[2], 10) : null;
+  const suffix = match ? match[3] : "";
 
   const [currentVal, setCurrentVal] = useState(0);
 
@@ -40,7 +41,7 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
       className="glass gradient-border p-6 md:p-7 group transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04]"
     >
       <p className="text-4xl font-extrabold text-gradient md:text-5xl tabular-nums tracking-tight">
-        {targetNum !== null ? `${currentVal}${suffix}` : value}
+        {targetNum !== null ? `${prefix}${currentVal}${suffix}` : value}
       </p>
       <p className="mt-2 text-sm text-neutral-400 md:text-base font-medium">
         {label}
