@@ -16,9 +16,10 @@ export const Marquee: FC<MarqueeProps> = ({
   return (
     <div
       {...props}
+      dir="ltr"
       className={twMerge(
         `group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] [gap:var(--gap)] ${
-          vertical ? "flex-col" : "flex-row"
+          vertical ? "flex-col" : "flex-row justify-center"
         }`,
         className
       )}

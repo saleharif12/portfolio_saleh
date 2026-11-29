@@ -38,17 +38,17 @@ export const FloatingField: FC<FloatingFieldProps> = ({
 
   return (
     <div
-      className={`relative rounded-xl border transition-colors ${
+      className={`relative rounded-2xl border transition-all duration-300 ${
         focused
-          ? "border-coral/60 bg-white/[0.06]"
-          : "border-white/10 bg-white/[0.03]"
+          ? "border-white/40 bg-white/[0.06] shadow-[0_0_20px_rgba(255,255,255,0.06)]"
+          : "border-white/10 bg-white/[0.03] hover:border-white/20"
       }`}
     >
       <label
         htmlFor={id}
         className={`pointer-events-none absolute left-4 transition-all duration-300 ${
           floated
-            ? "top-1 text-[10px] tracking-[0.25em] uppercase text-neutral-400"
+            ? "top-1.5 text-[10px] tracking-[0.25em] uppercase text-neutral-400 font-semibold"
             : "top-1/2 -translate-y-1/2 text-sm text-neutral-500"
         } ${textarea && floated ? "translate-y-0" : ""}`}
       >
@@ -79,7 +79,7 @@ export const FloatingField: FC<FloatingFieldProps> = ({
             exit="exit"
             transition={UNDERLINE_TRANSITION}
             style={{ originX: 0 }}
-            className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-coral to-lavender"
+            className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/70 shadow-[0_0_6px_rgba(255,255,255,0.8)]"
           />
         )}
       </AnimatePresence>

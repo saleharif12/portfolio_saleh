@@ -1,95 +1,129 @@
 "use client";
 
-import { useEffect, useRef, useState, type FC } from "react";
-import { useScroll, useTransform, motion, useInView } from "motion/react";
+import { useRef, type FC } from "react";
+import { motion, useInView } from "motion/react";
 import { type Experience, type TimelineProps } from "@/types/portfolio-types";
+import { useLanguage } from "@/context/language-context";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
-const TimelineItem: FC<{ item: Experience; index: number }> = ({
+const ExperienceCard: FC<{ item: Experience; index: number; total: number }> = ({
   item,
   index,
 }) => {
-  const itemRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(itemRef, { once: true, margin: "-100px" });
+  const { t, isAr } = useLanguage();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(cardRef, { once: true, margin: "-60px" });
+  const isPresent =
+    item.date.toLowerCase().includes("present") ||
+    item.date.includes("الآن");
 
   return (
     <motion.div
-      ref={itemRef}
-      initial={{ opacity: 0, y: 60 }}
+      ref={cardRef}
+      initial={{ opacity: 0, y: 35 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.05, ease: "easeOut" }}
-      className="flex justify-start pt-10 md:pt-40 md:gap-10"
+      transition={{
+        duration: 0.55,
+        delay: index * 0.08,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="relative pl-7 md:pl-12 rtl:pr-7 md:rtl:pr-12 rtl:pl-0 group"
     >
-      <div className="sticky z-40 flex flex-col items-center self-start max-w-xs md:flex-row top-40 lg:max-w-sm md:w-full">
-        <div className="absolute flex items-center justify-center w-10 h-10 rounded-full -left-[15px] bg-midnight">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={inView ? { scale: 1 } : {}}
-            transition={{ duration: 0.5, delay: index * 0.05 + 0.2 }}
-            className="w-4 h-4 p-2 border rounded-full bg-gradient-to-br from-coral to-lavender border-white/20 shadow-lg shadow-coral/30"
-          />
-        </div>
-        <div className="flex-col hidden gap-2 text-xl font-bold md:flex md:pl-20 md:text-4xl text-neutral-300">
-          <h3 className="text-gradient">{item.date}</h3>
-          <h3 className="text-2xl md:text-3xl text-white">{item.title}</h3>
-          <h3 className="text-xl md:text-2xl text-neutral-500">{item.job}</h3>
-        </div>
+      {/* Luminous Node on Timeline Spine */}
+      <div className="absolute -left-[8px] md:-left-[9px] rtl:-right-[8px] md:rtl:-right-[9px] rtl:left-auto top-6 z-20 flex items-center justify-center">
+        {isPresent ? (
+          <span className="relative flex h-4 w-4">
+            <span className="absolute inset-0 rounded-full bg-mint animate-ping opacity-75" />
+            <span className="relative inline-flex rounded-full h-4 w-4 bg-mint shadow-[0_0_12px_rgba(87,219,150,0.9)]" />
+          </span>
+        ) : (
+          <span className="h-4 w-4 rounded-full border-2 border-white/40 bg-midnight transition-all group-hover:border-white group-hover:scale-110 duration-300" />
+        )}
       </div>
-      <div className="relative w-full pl-20 pr-4 md:pl-4">
-        <div className="block mb-4 text-2xl font-bold text-left text-neutral-300 md:hidden">
-          <h3 className="text-gradient text-base mb-1">{item.date}</h3>
-          <h3 className="text-xl">{item.title}</h3>
-          <h3 className="text-base text-neutral-500">{item.job}</h3>
+
+      {/* Main Glass Experience Card with 3D Tilt & Spotlight */}
+      <SpotlightCard className="rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-all duration-300 hover:border-white/25 hover:bg-white/[0.04] hover:shadow-[0_20px_45px_-15px_rgba(0,0,0,0.7)]">
+        <div className="relative p-6 md:p-8">
+          {/* Corner Ambient Glow */}
+          <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-white/[0.02] blur-3xl transition-all duration-500 group-hover:bg-white/[0.06] group-hover:scale-125" />
+
+          {/* Header Row: Title & Date Pill */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+                  {item.title}
+                </h3>
+                {isPresent && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-mint/30 bg-mint/10 px-2.5 py-0.5 text-[10px] font-semibold text-mint uppercase tracking-wider">
+                    <span className="h-1.5 w-1.5 rounded-full bg-mint" />
+                    {t.experience.activeBadge}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-sm md:text-base font-medium text-neutral-400">
+                {item.job}
+              </p>
+            </div>
+
+            <div className="self-start sm:self-auto">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-mono text-neutral-300">
+                <svg
+                  className="h-3.5 w-3.5 opacity-70"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect
+                    width="18"
+                    height="18"
+                    x="3"
+                    y="4"
+                    rx="2"
+                    ry="2"
+                    strokeWidth="2"
+                  />
+                  <line x1="16" x2="16" y1="2" y2="6" strokeWidth="2" />
+                  <line x1="8" x2="8" y1="2" y2="6" strokeWidth="2" />
+                  <line x1="3" x2="21" y1="10" y2="10" strokeWidth="2" />
+                </svg>
+                <span>{item.date}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Content Responsibilities & Highlights (2-Column Micro-Cards Grid) */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+            {item.contents.map((content, contentIndex) => (
+              <div
+                key={contentIndex}
+                className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs md:text-sm text-neutral-300 transition-colors group-hover:border-white/10 group-hover:bg-white/[0.03]"
+              >
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white/10 text-[10px] font-bold text-white">
+                  ✓
+                </span>
+                <span className="leading-relaxed">{content}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="space-y-3">
-          {item.contents.map((content, contentIndex) => (
-            <motion.p
-              key={contentIndex}
-              initial={{ opacity: 0, x: 20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.05 + 0.25 + contentIndex * 0.08,
-              }}
-              className="font-normal text-neutral-400 flex gap-3"
-            >
-              <span className="mt-2 h-1 w-1 rounded-full bg-coral flex-shrink-0" />
-              <span>{content}</span>
-            </motion.p>
-          ))}
-        </div>
-      </div>
+      </SpotlightCard>
     </motion.div>
   );
 };
 
 export const Timeline: FC<TimelineProps> = ({ data }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 10%", "end 50%"],
-  });
-
-  const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+  const { t, isAr } = useLanguage();
+  const timelineData = (t.experience.items as unknown as Experience[]) || data;
 
   return (
     <section
       id="experience"
       className="c-space section-spacing relative overflow-hidden"
-      ref={containerRef}
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/3 left-1/4 h-72 w-72 rounded-full bg-aqua/10 blur-[140px]" />
+        <div className="absolute top-1/3 left-1/4 h-72 w-72 rounded-full bg-white/[0.02] blur-[140px]" />
       </div>
 
       <motion.p
@@ -99,7 +133,7 @@ export const Timeline: FC<TimelineProps> = ({ data }) => {
         transition={{ duration: 0.6 }}
         className="text-eyebrow"
       >
-        Experience
+        {t.experience.eyebrow} · 0{timelineData.length} {isAr ? "محطات مهنية" : "Roles"}
       </motion.p>
       <motion.h2
         initial={{ opacity: 0, y: 30 }}
@@ -108,21 +142,24 @@ export const Timeline: FC<TimelineProps> = ({ data }) => {
         transition={{ duration: 0.7, delay: 0.05 }}
         className="text-heading mt-3 max-w-3xl"
       >
-        A track record of <span className="text-gradient">shipping & leading.</span>
+        {t.experience.heading}{" "}
+        <span className="text-gradient">{t.experience.headingAccent}</span>
       </motion.h2>
 
-      <div ref={ref} className="relative pb-20 mt-8">
-        {data.map((item, index) => (
-          <TimelineItem key={index} item={item} index={index} />
-        ))}
-        <div
-          style={{ height: `${height}px` }}
-          className="absolute md:left-1 left-1 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-700 to-transparent to-[99%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
-        >
-          <motion.div
-            style={{ height: heightTransform, opacity: opacityTransform }}
-            className="absolute inset-x-0 top-0 w-[2px] bg-gradient-to-t from-coral via-lavender/50 to-transparent from-[0%] via-[10%] rounded-full"
-          />
+      <div className="relative mt-12 md:mt-16 ml-2 md:ml-4 rtl:mr-2 md:rtl:mr-4 rtl:ml-0">
+        {/* Continuous Luminous Vertical Spine */}
+        <div className="absolute left-0 rtl:right-0 rtl:left-auto top-3 bottom-6 w-px bg-gradient-to-b from-mint via-white/20 to-transparent" />
+
+        {/* Milestone Cards */}
+        <div className="space-y-8 md:space-y-12">
+          {timelineData.map((item, index) => (
+            <ExperienceCard
+              key={item.title + item.date}
+              item={item}
+              index={index}
+              total={timelineData.length}
+            />
+          ))}
         </div>
       </div>
     </section>

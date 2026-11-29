@@ -11,12 +11,21 @@ import { Testimonial } from "@/components/sections/testimonial";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
 import { PageLoader } from "@/components/portfolio/page-loader";
-import { GlobeLayer } from "@/components/globe/globe-layer";
+import { BackToTop } from "@/components/ui/back-to-top";
+import { ToastContainer } from "@/components/ui/toast";
+import { BrandBadge } from "@/components/ui/brand-badge";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
+import { LanguageProvider } from "@/context/language-context";
 
 export const HomePage: FC = () => (
-  <>
+  <LanguageProvider>
+    <MagneticCursor />
+    <ScrollProgress />
     <PageLoader />
-    <GlobeLayer />
+    <ToastContainer />
+    <BrandBadge />
+    <BackToTop />
     <div id="site-content" className="relative z-10 w-full">
       <Navbar />
       <Hero />
@@ -28,5 +37,5 @@ export const HomePage: FC = () => (
       <Contact />
       <Footer />
     </div>
-  </>
+  </LanguageProvider>
 );

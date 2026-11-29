@@ -11,12 +11,13 @@ export interface Project {
   title: string;
   category: string;
   description: string;
-  subDescription: string[];
+  subDescription: readonly string[] | string[];
   href: string;
   logo: string;
   image: string;
   tags: ProjectTag[];
   accent: string;
+  type?: "web" | "mobile" | "fullstack";
 }
 
 export interface SocialLink {
@@ -29,7 +30,7 @@ export interface Experience {
   title: string;
   job: string;
   date: string;
-  contents: string[];
+  contents: readonly string[] | string[];
 }
 
 export interface Review {
@@ -44,7 +45,7 @@ export interface Service {
   title: string;
   description: string;
   icon: string;
-  bullets: string[];
+  bullets: readonly string[] | string[];
 }
 
 export interface Stat {

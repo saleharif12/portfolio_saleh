@@ -8,4 +8,5 @@ export interface NavLinkProps {
 export interface HireMeButtonProps {
   onClick?: () => void;
   full?: boolean;
+  label?: string;
 }

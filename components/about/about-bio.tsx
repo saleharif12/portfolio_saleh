@@ -3,11 +3,13 @@
 import { useRef, type FC } from "react";
 import { motion, useInView } from "motion/react";
 import { fadeInUp } from "@/animations/scroll-animations";
-import { HERO_LOCATION, HERO_NAME } from "@/constants/hero-constants";
+import { HERO_NAME } from "@/constants/hero-constants";
+import { useLanguage } from "@/context/language-context";
 
 export const AboutBio: FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const { t, arrow, isAr } = useLanguage();
 
   return (
     <motion.div
@@ -19,33 +21,66 @@ export const AboutBio: FC = () => {
       className="glass gradient-border p-8 md:p-10 lg:col-span-7"
     >
       <p className="mb-3 text-sm uppercase tracking-[0.25em] text-neutral-400">
-        Who I Am
+        {t.about.whoIAm}
       </p>
       <h3 className="mb-4 text-2xl font-bold md:text-3xl">
-        {HERO_NAME} · {HERO_LOCATION}
+        {HERO_NAME} · {t.about.location}
       </h3>
       <p className="text-base leading-relaxed text-neutral-300 md:text-lg">
-        I&apos;m a Senior Software Engineer with{" "}
-        <span className="font-semibold text-white">5+ years</span> of experience
-        designing and shipping production-grade web and mobile products. I lead
-        with clean code, sharp problem-solving and a deep care for the user
-        experience.
+        {t.about.bioP1}
       </p>
       <p className="mt-4 leading-relaxed text-neutral-400">
-        From <span className="text-white">Front-End Developer</span> to{" "}
-        <span className="text-white">Junior Team Lead</span>, and now{" "}
-        <span className="text-white">Senior Software Engineer at Getweys</span>,
-        I&apos;ve led teams, mentored developers, and contributed to architecture
-        decisions that kept codebases scalable and maintainable.
+        {t.about.bioP2}
       </p>
+
+      {/* Engineering Standards & Performance Badges */}
+      <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+          <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+          <span className="font-semibold text-white">100/100</span>
+          <span className="text-neutral-400">{isAr ? "أداء قياسي (Lighthouse)" : "Lighthouse Performance"}</span>
+        </div>
+
+        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+          <span className="text-cyan-400">⚡</span>
+          <span className="font-medium text-white">{isAr ? "معمارية برمجية نظيفة (Clean Architecture)" : "Clean Architecture & SOLID"}</span>
+        </div>
+
+        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+          <span className="text-mint">✦</span>
+          <span className="font-medium text-white">{isAr ? "سلاسة عرض 60/120 FPS" : "60/120 FPS Fluid"}</span>
+        </div>
+      </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <a href="#contact" className="btn-primary">
-          <span>Start a project</span>
-          <span aria-hidden>→</span>
+          <span>{t.about.startProject}</span>
+          <span aria-hidden>{arrow}</span>
         </a>
         <a href="#work" className="btn-ghost">
-          <span>See past work</span>
+          <span>{t.about.seePastWork}</span>
+        </a>
+        <a
+          href="/Saleh_Arif_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost inline-flex items-center gap-2"
+        >
+          <svg
+            className="h-4 w-4 opacity-80"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          <span>{t.about.downloadCv}</span>
         </a>
       </div>
     </motion.div>

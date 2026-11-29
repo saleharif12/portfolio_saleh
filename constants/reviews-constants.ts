@@ -22,7 +22,7 @@ export const REVIEWS: Review[] = [
   {
     name: "Priya Nair",
     role: "Tech Lead",
-    body: "We migrated a legacy stack to Next.js + Node with Hasnain leading the effort. Fewer bugs, faster pages, and a much happier engineering team.",
+    body: "We migrated a legacy stack to Next.js + Node with Saleh leading the effort. Fewer bugs, faster pages, and a much happier engineering team.",
     accent: "from-fuchsia to-royal",
   },
   {

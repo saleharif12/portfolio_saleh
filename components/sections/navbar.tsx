@@ -5,17 +5,37 @@ import { HireMeButton } from "@/components/navbar/hire-me-button";
 import { MobileMenu } from "@/components/navbar/mobile-menu";
 import { NavBrand } from "@/components/navbar/nav-brand";
 import { NavLink } from "@/components/navbar/nav-link";
+import { LanguageToggle } from "@/components/navbar/language-toggle";
 import {
   NAV_ITEMS,
   NAV_SCROLLED_AT,
 } from "@/constants/navigation-constants";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useScrolled } from "@/hooks/use-scrolled";
+import { useLanguage } from "@/context/language-context";
 
 export const Navbar: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const scrolled = useScrolled(NAV_SCROLLED_AT);
   const active = useActiveSection();
+  const { t } = useLanguage();
+
+  const getNavLabel = (href: string, fallback: string) => {
+    switch (href) {
+      case "#home":
+        return t.nav.home;
+      case "#about":
+        return t.nav.about;
+      case "#services":
+        return t.nav.services;
+      case "#work":
+        return t.nav.work;
+      case "#contact":
+        return t.nav.contact;
+      default:
+        return fallback;
+    }
+  };
 
   return (
     <header
@@ -26,38 +46,57 @@ export const Navbar: FC = () => {
       }`}
     >
       <div className="c-space">
-        <div className="flex items-center justify-between py-3">
-          <NavBrand />
+        <div className="relative flex items-center justify-between py-3 min-h-[64px]">
+          {/* Brand Left */}
+          <div className="flex items-center z-20">
+            <NavBrand />
+          </div>
 
-          <nav className="hidden sm:flex">
-            <ul className="nav-ul">
+          {/* Centered Navigation Floating Island - Strictly Fixed in the Center */}
+          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 pointer-events-auto">
+            <ul className="flex items-center gap-1 rounded-full border border-white/15 bg-[#060814]/80 p-1.5 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.href}
-                  {...item}
+                  href={item.href}
+                  label={getNavLabel(item.href, item.label)}
                   active={active === item.href}
                 />
               ))}
             </ul>
           </nav>
 
-          <div className="hidden items-center sm:flex">
-            <HireMeButton />
+          {/* Right Controls: Modern Language Switcher, Resume & Hire Me */}
+          <div className="hidden items-center gap-3 md:flex z-20">
+            <LanguageToggle />
+            <a
+              href="/Saleh_Arif_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors px-3.5 py-1.5 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/[0.04]"
+            >
+              {t.nav.resume}
+            </a>
+            <HireMeButton label={t.nav.hireMe} />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsOpen((open) => !open)}
-            className="flex cursor-pointer text-neutral-300 hover:text-white sm:hidden"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-          >
-            <img
-              src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
-              className="h-6 w-6"
-              alt=""
-            />
-          </button>
+          {/* Mobile Right Controls: Language Toggle + Hamburger */}
+          <div className="flex items-center gap-2.5 md:hidden z-20">
+            <LanguageToggle />
+            <button
+              type="button"
+              onClick={() => setIsOpen((open) => !open)}
+              className="flex cursor-pointer text-neutral-300 hover:text-white p-1"
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+            >
+              <img
+                src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
+                className="h-6 w-6"
+                alt=""
+              />
+            </button>
+          </div>
         </div>
       </div>
 

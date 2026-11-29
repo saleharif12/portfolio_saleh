@@ -1,18 +1,25 @@
+"use client";
+
 import { type FC } from "react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { padIndex } from "@/helpers/format-helpers";
+import { useLanguage } from "@/context/language-context";
 
-export const ProjectsHeader: FC<{ total: number }> = ({ total }) => (
-  <div className="c-space pt-24 md:pt-32">
-    <SectionHeader
-      eyebrow={`Selected Work · ${padIndex(total)}`}
-      title={
-        <>
-          Projects that{" "}
-          <span className="text-gradient">shipped &amp; scaled.</span>
-        </>
-      }
-      hint={["Scroll", "Pinned"]}
-    />
-  </div>
-);
+export const ProjectsHeader: FC<{ total: number }> = ({ total }) => {
+  const { t } = useLanguage();
+
+  return (
+    <div className="c-space pt-24 md:pt-32">
+      <SectionHeader
+        eyebrow={`${t.projects.badge} · ${padIndex(total)}`}
+        title={
+          <>
+            {t.projects.heading}{" "}
+            <span className="text-gradient">{t.projects.headingAccent}</span>
+          </>
+        }
+        hint={[t.projects.eyebrow, t.projects.badge]}
+      />
+    </div>
+  );
+};

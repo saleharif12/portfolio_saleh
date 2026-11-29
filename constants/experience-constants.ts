@@ -2,7 +2,7 @@ import { type Experience } from "@/types/portfolio-types";
 
 export const EXPERIENCES: Experience[] = [
   {
-    title: "Senior Software Engineer",
+    title: "Software Engineer",
     job: "Getweys · Karachi",
     date: "2023 - Present",
     contents: [

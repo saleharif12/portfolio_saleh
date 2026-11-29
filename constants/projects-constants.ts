@@ -18,6 +18,7 @@ export const MY_PROJECTS: Project[] = [
     logo: "",
     image: "/projects/inverex.webp",
     accent: "from-aqua/40 to-royal/10",
+    type: "web",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "TypeScript", path: "/assets/logos/javascript.svg" },
@@ -41,6 +42,7 @@ export const MY_PROJECTS: Project[] = [
     logo: "",
     image: "/projects/getweys.webp",
     accent: "from-royal/40 to-lavender/10",
+    type: "web",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "TypeScript", path: "/assets/logos/javascript.svg" },
@@ -62,8 +64,9 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "https://promptstore.io/",
     logo: "",
-    image: "",
-    accent: "from-fuchsia/40 to-royal/10",
+    image: "/projects/promptstore.webp",
+    accent: "from-blue-500/20 to-indigo-500/10",
+    type: "fullstack",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "TypeScript", path: "/assets/logos/javascript.svg" },
@@ -85,8 +88,9 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "https://clipsaves.com/",
     logo: "",
-    image: "",
-    accent: "from-sand/40 to-coral/10",
+    image: "/projects/clipsave.webp",
+    accent: "from-emerald-500/20 to-teal-500/10",
+    type: "fullstack",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "Node.js", path: "/assets/logos/javascript.svg" },
@@ -107,8 +111,9 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "https://fastdigitaltechnology.com/",
     logo: "",
-    image: "",
-    accent: "from-aqua/40 to-royal/10",
+    image: "/projects/fastdigital.webp",
+    accent: "from-cyan-500/20 to-blue-500/10",
+    type: "web",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "TailwindCSS", path: "/assets/logos/tailwindcss.svg" },
@@ -130,8 +135,9 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "https://online-flipbook.vercel.app/",
     logo: "",
-    image: "",
-    accent: "from-lavender/40 to-sand/10",
+    image: "/projects/atf-catalogue.webp",
+    accent: "from-amber-500/20 to-orange-500/10",
+    type: "mobile",
     tags: [
       { id: 1, name: "Next.js", path: "/assets/logos/react.svg" },
       { id: 2, name: "TypeScript", path: "/assets/logos/javascript.svg" },

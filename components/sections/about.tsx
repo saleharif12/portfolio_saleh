@@ -6,9 +6,10 @@ import { AboutBio } from "@/components/about/about-bio";
 import { AboutStatCard } from "@/components/about/about-stat-card";
 import { SkillsMarquee } from "@/components/about/skills-marquee";
 import { SectionHeader } from "@/components/ui/section-header";
-import { STATS } from "@/constants/hero-constants";
+import { useLanguage } from "@/context/language-context";
 
 export const About: FC = () => {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -32,16 +33,16 @@ export const About: FC = () => {
         style={{ y: auroraY, opacity: auroraOpacity }}
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute left-1/4 top-1/3 h-72 w-72 rounded-full bg-royal/30 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-coral/20 blur-[140px]" />
+        <div className="absolute left-1/4 top-1/3 h-72 w-72 rounded-full bg-white/[0.02] blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-white/[0.02] blur-[140px]" />
       </motion.div>
 
       <SectionHeader
-        eyebrow="About"
+        eyebrow={t.about.eyebrow}
         title={
           <>
-            Engineering products that{" "}
-            <span className="text-gradient">people actually use.</span>
+            {t.about.heading}{" "}
+            <span className="text-gradient">{t.about.headingAccent}</span>
           </>
         }
       />
@@ -49,7 +50,7 @@ export const About: FC = () => {
       <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <AboutBio />
         <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-          {STATS.map((stat, index) => (
+          {t.about.stats.map((stat, index) => (
             <AboutStatCard key={stat.label} {...stat} index={index} />
           ))}
         </div>

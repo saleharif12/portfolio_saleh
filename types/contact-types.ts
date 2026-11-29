@@ -32,9 +32,10 @@ export interface BudgetFieldProps {
 }
 
 export interface ContactInfoCardProps {
-  icon: string;
+  icon: React.ReactNode;
   label: string;
   value: string;
   href?: string;
-  gradient: string;
+  gradient?: string;
+  copyText?: string;
 }

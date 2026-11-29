@@ -1,37 +1,44 @@
 "use client";
 
 import { type FC } from "react";
-import dynamic from "next/dynamic";
 import { HeroText } from "@/components/portfolio/hero-text";
+import { HeroTerminal } from "@/components/portfolio/hero-terminal";
 import { ParallaxBackground } from "@/components/portfolio/parallax-background";
-import { useDeferred3D } from "@/hooks/use-deferred-3d";
-
-const HeroScene = dynamic(
-  () => import("@/components/sections/hero-scene").then((mod) => mod.HeroScene),
-  { ssr: false }
-);
+import { Meteors } from "@/components/ui/meteors";
 
 export const Hero: FC = () => {
-  const showScene = useDeferred3D();
-
   return (
     <section
       id="home"
-      className="relative flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start"
+      className="relative flex flex-col items-center justify-center min-h-[100svh] overflow-hidden"
     >
-      <HeroText />
+      {/* Magic UI Meteors Shower across cosmic sky */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-[2]">
+        <Meteors number={28} />
+      </div>
+
+      <div className="z-10 w-full c-space pt-24 pb-16 md:py-0 md:my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
+          <div className="lg:col-span-7">
+            <HeroText />
+          </div>
+          <div className="flex justify-center lg:justify-end lg:col-span-5 mt-6 lg:mt-0 w-full">
+            <HeroTerminal />
+          </div>
+        </div>
+      </div>
+
       <ParallaxBackground />
-      {showScene && <HeroScene />}
 
       <a
         href="#about"
-        className="reveal absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-[10px] tracking-[0.4em] uppercase text-neutral-400 hover:text-white transition-colors z-10"
+        className="reveal absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[10px] tracking-[0.4em] uppercase text-neutral-400 hover:text-white transition-colors z-10"
         style={{ animationDelay: "calc(var(--intro-delay) + 1.2s)" }}
         aria-label="Scroll down"
       >
         <span>Scroll</span>
         <span className="relative block h-10 w-px overflow-hidden bg-white/10">
-          <span className="scroll-hint-sweep absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-coral to-transparent" />
+          <span className="scroll-hint-sweep absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-white/70 to-transparent" />
         </span>
       </a>
     </section>

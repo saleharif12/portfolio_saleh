@@ -21,21 +21,25 @@ export const NavLink: FC<NavLinkProps> = ({
   };
 
   return (
-    <li className="nav-li relative">
+    <li className="relative list-none">
       <a
         href={href}
         onClick={handleClick}
         aria-current={active ? "page" : undefined}
-        className={`nav-link relative ${active ? "text-white" : ""}`}
+        className={`relative inline-flex items-center px-3.5 py-1.5 text-xs md:text-sm font-medium transition-all duration-300 rounded-full cursor-pointer select-none ${
+          active
+            ? "text-white font-semibold"
+            : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
+        }`}
       >
-        {label}
         {active && (
           <motion.span
-            layoutId="active-nav"
+            layoutId="active-nav-pill"
             transition={SPRING_SNAPPY}
-            className="absolute -bottom-1 left-0 right-0 mx-auto h-px w-6 bg-gradient-to-r from-coral to-lavender"
+            className="absolute inset-0 rounded-full bg-white/10 border border-white/20 shadow-inner"
           />
         )}
+        <span className="relative z-10">{label}</span>
       </a>
     </li>
   );

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, type FC } from "react";
-import { motion, useInView } from "motion/react";
+import { useEffect, useRef, useState, type FC } from "react";
+import { motion, useInView, animate } from "motion/react";
 import { fadeInUp } from "@/animations/scroll-animations";
 import { type Stat } from "@/types/portfolio-types";
 
@@ -13,6 +13,23 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
+  // Extract number and suffix
+  const match = value.match(/^(\d+)(.*)$/);
+  const targetNum = match ? parseInt(match[1], 10) : null;
+  const suffix = match ? match[2] : "";
+
+  const [currentVal, setCurrentVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView || targetNum === null) return;
+    const controls = animate(0, targetNum, {
+      duration: 1.8,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setCurrentVal(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, targetNum]);
+
   return (
     <motion.div
       ref={ref}
@@ -20,12 +37,14 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
       animate={inView ? "visible" : "hidden"}
       variants={fadeInUp}
       transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-      className="glass gradient-border p-6 md:p-7"
+      className="glass gradient-border p-6 md:p-7 group transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04]"
     >
-      <p className="text-4xl font-extrabold text-gradient md:text-5xl">
-        {value}
+      <p className="text-4xl font-extrabold text-gradient md:text-5xl tabular-nums tracking-tight">
+        {targetNum !== null ? `${currentVal}${suffix}` : value}
       </p>
-      <p className="mt-2 text-sm text-neutral-400 md:text-base">{label}</p>
+      <p className="mt-2 text-sm text-neutral-400 md:text-base font-medium">
+        {label}
+      </p>
     </motion.div>
   );
 };

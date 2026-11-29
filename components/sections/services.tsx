@@ -7,8 +7,10 @@ import { ServicesCtaCard } from "@/components/services/services-cta-card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SERVICES } from "@/constants/services-constants";
 import { padIndex } from "@/helpers/format-helpers";
+import { useLanguage } from "@/context/language-context";
 
 export const Services: FC = () => {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -38,25 +40,31 @@ export const Services: FC = () => {
 
       <SectionHeader
         className="mb-12"
-        eyebrow={`Services · ${padIndex(SERVICES.length)}`}
+        eyebrow={`${t.nav.services} · ${padIndex(t.services.items.length)}`}
         title={
           <>
-            What I can build for you,{" "}
-            <span className="text-gradient">end-to-end.</span>
+            {t.services.heading}{" "}
+            <span className="text-gradient">{t.services.headingAccent}</span>
           </>
         }
-        hint={["Scroll", "Stack"]}
+        hint={[t.services.eyebrow, t.services.badge]}
       />
 
-      <div className="relative space-y-6 md:space-y-8">
-        {SERVICES.map((service, index) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            index={index}
-            total={SERVICES.length}
-          />
-        ))}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {t.services.items.map((service, index) => {
+          const serviceWithIcon = {
+            ...service,
+            icon: SERVICES[index]?.icon || "/assets/logos/react.svg",
+          };
+          return (
+            <ServiceCard
+              key={service.id}
+              service={serviceWithIcon}
+              index={index}
+              total={t.services.items.length}
+            />
+          );
+        })}
       </div>
 
       <ServicesCtaCard />

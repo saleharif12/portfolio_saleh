@@ -15,8 +15,10 @@ import { useContactForm } from "@/hooks/use-contact-form";
 import { Alert } from "@/components/portfolio/alert";
 import { BudgetField } from "./budget-field";
 import { FloatingField } from "./floating-field";
+import { useLanguage } from "@/context/language-context";
 
 export const ContactForm: FC = () => {
+  const { t, arrow, isAr } = useLanguage();
   const { formData, update, completion, isLoading, alert, handleSubmit } =
     useContactForm();
 
@@ -29,7 +31,7 @@ export const ContactForm: FC = () => {
 
   const pointerX = useMotionValue(50);
   const pointerY = useMotionValue(50);
-  const glow = useMotionTemplate`radial-gradient(600px circle at ${pointerX}% ${pointerY}%, rgba(234,72,132,0.15), transparent 40%)`;
+  const glow = useMotionTemplate`radial-gradient(600px circle at ${pointerX}% ${pointerY}%, rgba(255, 255, 255, 0.05), transparent 45%)`;
 
   const disabled = isLoading || completion < 1;
 
@@ -44,7 +46,7 @@ export const ContactForm: FC = () => {
           pointerX.set(((event.clientX - bounds.left) / bounds.width) * 100);
           pointerY.set(((event.clientY - bounds.top) / bounds.height) * 100);
         }}
-        className="glass gradient-border relative overflow-hidden p-7 md:p-10 lg:col-span-7"
+        className="glass gradient-border relative overflow-hidden rounded-3xl p-7 md:p-10 lg:col-span-7"
       >
         <motion.div
           aria-hidden
@@ -54,22 +56,22 @@ export const ContactForm: FC = () => {
 
         <div className="relative mb-7 flex items-end justify-between gap-6">
           <div>
-            <p className="text-eyebrow">Place an order</p>
-            <h3 className="mt-1 text-xl font-bold md:text-2xl">
-              Tell me about your project
+            <p className="text-eyebrow">{isAr ? "طلب مشروع أو تعاقد" : "Place an order"}</p>
+            <h3 className="mt-1 text-xl font-bold md:text-2xl text-white">
+              {isAr ? "أخبرني عن فكرة مشروعك" : "Tell me about your project"}
             </h3>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-400">
+            <span className="font-mono text-xs text-neutral-400">
               <motion.span>{completionPercent}</motion.span>%
             </span>
-            <div className="relative h-1.5 w-24 overflow-hidden rounded-full bg-white/5">
+            <div className="relative h-1.5 w-24 overflow-hidden rounded-full bg-white/10">
               <motion.div
                 style={{
                   scaleX: completionSpring,
                   transformOrigin: "0% 50%",
                 }}
-                className="absolute inset-0 bg-gradient-to-r from-coral to-lavender"
+                className="absolute inset-0 bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)]"
               />
             </div>
           </div>
@@ -79,7 +81,7 @@ export const ContactForm: FC = () => {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FloatingField
               id="name"
-              label="Your name"
+              label={t.contact.form.name}
               value={formData.name}
               onChange={(value) => update("name", value)}
               required
@@ -87,7 +89,7 @@ export const ContactForm: FC = () => {
             />
             <FloatingField
               id="email"
-              label="Email"
+              label={t.contact.form.email}
               type="email"
               value={formData.email}
               onChange={(value) => update("email", value)}
@@ -103,7 +105,7 @@ export const ContactForm: FC = () => {
 
           <FloatingField
             id="message"
-            label="What are you building?"
+            label={t.contact.form.message}
             value={formData.message}
             onChange={(value) => update("message", value)}
             required
@@ -114,13 +116,11 @@ export const ContactForm: FC = () => {
             type="submit"
             disabled={disabled}
             whileTap={{ scale: 0.98 }}
-            className={`relative w-full overflow-hidden rounded-full px-6 py-4 text-sm font-medium text-white transition-opacity md:text-base ${
-              disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+            className={`relative w-full overflow-hidden rounded-full px-6 py-4 text-sm md:text-base font-semibold transition-all duration-300 ${
+              disabled
+                ? "cursor-not-allowed opacity-50 bg-white/10 text-neutral-400 border border-white/10"
+                : "cursor-pointer bg-white text-neutral-900 shadow-[0_4px_25px_rgba(255,255,255,0.25)] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(255,255,255,0.4)]"
             }`}
-            style={{
-              background: "linear-gradient(135deg, #5c33cc 0%, #ea4884 100%)",
-              boxShadow: "0 10px 30px -10px rgba(234, 72, 132, 0.55)",
-            }}
           >
             <AnimatePresence mode="wait">
               <motion.span
@@ -133,21 +133,23 @@ export const ContactForm: FC = () => {
               >
                 {isLoading ? (
                   <>
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                    Sending...
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-900/40 border-t-neutral-900" />
+                    {t.contact.form.submitting}
                   </>
                 ) : (
                   <>
-                    Send message
-                    <span aria-hidden>→</span>
+                    {t.contact.form.submit}
+                    <span aria-hidden>{arrow}</span>
                   </>
                 )}
               </motion.span>
             </AnimatePresence>
           </motion.button>
 
-          <p className="text-center text-[11px] text-neutral-500">
-            By sending, you agree to be contacted at the email provided.
+          <p className="text-center text-[11px] text-neutral-400">
+            {isAr
+              ? "بالإرسال، فإنك توافق على التواصل معك عبر البريد الإلكتروني المزود."
+              : "By sending, you agree to be contacted at the email provided."}
           </p>
         </form>
       </motion.div>

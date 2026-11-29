@@ -13,10 +13,10 @@ export const SITE_NAME = `${HERO_NAME} | ${HERO_ROLE}`;
 export const SITE_TITLE = `${HERO_NAME} | ${HERO_ROLE}`;
 
 export const SITE_DESCRIPTION =
-  "Senior Software Engineer with 5+ years building scalable web and mobile products in React, Next.js and Node.js. Open to freelance and contract work.";
+  "Software Engineer & Full Stack Developer with 5+ years building scalable web and mobile products in Flutter, React, Next.js and Node.js. Open to freelance and contract work.";
 
 export const SITE_TAGLINE =
-  "Scalable web & mobile products built with React, Next.js and Node.js.";
+  "Scalable web & mobile apps built with Flutter, React, Next.js and Node.js.";
 
 export const OG_IMAGE = "/og.jpg";
 export const OG_IMAGE_ALT = `${HERO_NAME}, ${HERO_ROLE} portfolio`;
@@ -37,7 +37,6 @@ export const GOOGLE_SITE_VERIFICATION =
 export const SITE_KEYWORDS = [
   HERO_NAME,
   "Software Engineer",
-  "Senior Software Engineer",
   "Full Stack Developer",
   "Next.js Developer",
   "React Developer",
@@ -55,7 +54,7 @@ export const SITE_KEYWORDS = [
 export const HOME_TITLE = `${HERO_NAME} | ${HERO_ROLE} & Next.js Developer`;
 
 export const HOME_DESCRIPTION =
-  "Senior Software Engineer in Karachi building scalable web, mobile and API products with React, Next.js and Node.js. Open to freelance and contract work.";
+  "Software Engineer in Karachi building scalable web, mobile and API products with React, Next.js and Node.js. Open to freelance and contract work.";
 
 export const ADMIN_TITLE = "Contact submissions";
 

@@ -1,13 +1,13 @@
 import { type Stat } from "@/types/portfolio-types";
 
-export const HERO_NAME = "Hasnain Irfan";
+export const HERO_NAME = "Saleh Arif";
 
-export const HERO_ROLE = "Senior Software Engineer";
+export const HERO_ROLE = "Software Engineer & Full Stack Developer";
 
 export const HERO_LOCATION = "Karachi, Pakistan";
 
 export const HERO_TAGLINE =
-  "I architect scalable web & mobile products with React, Next.js and Node.js, turning complex ideas into shipped, revenue-ready software.";
+  "I develop scalable web & mobile apps with Flutter, React, Next.js and Node.js, turning complex ideas into shipped, production-ready software.";
 
 export const FLIP_WORDS = ["Scalable", "Modern", "Reliable"];
 
