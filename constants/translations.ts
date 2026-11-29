@@ -60,46 +60,46 @@ export const TRANSLATIONS = {
       items: [
         {
           id: 1,
-          title: "Web Applications",
+          title: "Modern Web Applications",
           description:
-            "Production-grade Next.js & React apps that are fast, accessible, SEO-friendly and built to scale.",
+            "Production-grade Next.js, React & Laravel (Blade) web apps that are fast, accessible, SEO-friendly, and built to scale.",
           bullets: [
-            "Landing pages & marketing sites",
-            "Dashboards & SaaS platforms",
-            "Server rendering & edge runtime",
+            "High-converting landing pages & marketing sites",
+            "Dynamic SSR web applications (Next.js & Laravel Blade)",
+            "Scalable SaaS platforms & SEO-optimized portals",
           ],
         },
         {
           id: 2,
-          title: "Mobile Apps",
+          title: "Mobile App Development",
           description:
-            "Cross-platform mobile apps with React Native + Expo, polished UI and native-grade performance.",
+            "Cross-platform iOS & Android mobile apps with Flutter & Dart, Clean Architecture, and native-grade 60/120 FPS performance.",
           bullets: [
-            "iOS & Android from one codebase",
-            "Push notifications & deep links",
-            "Offline-first patterns",
+            "Unified iOS & Android apps from one codebase via Flutter",
+            "Clean Architecture & Bloc/Riverpod state management",
+            "Push notifications, offline-first sync & native device features",
           ],
         },
         {
           id: 3,
           title: "Admin Panels & CMS",
           description:
-            "Powerful internal tools and admin portals with reusable components and role-based access.",
+            "Powerful internal tools, custom admin portals, and CMS dashboards built with Laravel Blade or React/Next.js.",
           bullets: [
-            "Bespoke admin dashboards",
-            "Data tables, filters & exports",
-            "Auth, roles & permissions",
+            "Bespoke admin dashboards tailored to business operations",
+            "Interactive data tables, filters & export reporting (Excel/PDF)",
+            "Enterprise auth, granular RBAC & activity audit logging",
           ],
         },
         {
           id: 4,
-          title: "APIs & Backends",
+          title: "APIs, Backends & Servers",
           description:
-            "Robust Node.js / Express APIs with SQL or MongoDB, cron jobs, and clean integration patterns.",
+            "Robust RESTful APIs & real-time WebSockets using PHP (Laravel) and Node.js with MySQL and server management (Hostinger & VPS).",
           bullets: [
-            "REST API design & docs",
-            "Database modelling (SQL & NoSQL)",
-            "Background jobs & webhooks",
+            "Robust RESTful APIs & real-time WebSockets architecture",
+            "Relational database schema design & query optimization (MySQL)",
+            "Production server deployment & hosting setup (Hostinger & VPS)",
           ],
         },
       ],
@@ -369,46 +369,46 @@ export const TRANSLATIONS = {
       items: [
         {
           id: 1,
-          title: "تطبيقات الويب الحديثة",
+          title: "تطبيقات ومواقع الويب الحديثة",
           description:
-            "بناء تطبيقات ويب فائقة السرعة باستخدام Next.js و React مع التوافق التام مع محركات البحث (SEO) وتجربة مستخدم سلسة وقابلة للتوسع.",
+            "بناء مواقع وتطبيقات ويب تفاعلية فائقة السرعة ومتجاوبة باستخدام Next.js و React.js أو أنظمة Laravel و Blade المتكاملة، مع التوافق التام مع محركات البحث (SEO) وتجربة مستخدم سلسة وقابلة للتوسع.",
           bullets: [
             "صفحات هبوط ومواقع تسويقية عالية التحويل",
-            "لوحات تحكم ومنصات برمجية SaaS متكاملة",
-            "تصيير الخادم (SSR) وحوسبة الحافة (Edge Runtime)",
+            "تطبيقات ويب ديناميكية وتصيير خادم (Next.js SSR & Laravel Blade)",
+            "منصات برمجية SaaS ولوحات متقدمة متوافقة مع الـ SEO",
           ],
         },
         {
           id: 2,
           title: "تطبيقات الهواتف الذكية",
           description:
-            "تطوير تطبيقات موبايل متعددة المنصات عبر React Native و Expo، بواجهات مستخدم جذابة وأداء يضاهي التطبيقات الأصلية بالكامل.",
+            "تطوير تطبيقات موبايل متعددة المنصات فائقة السلاسة عبر Flutter و Dart، بمعمارية نظيفة (Clean Architecture) وأداء حقيقي يضاهي التطبيقات الأصلية بالكامل (60/120 FPS).",
           bullets: [
-            "تطبيق موحد لنظامي iOS و Android من قاعدة كود واحدة",
-            "إشعارات فورية متقدمة (Push Notifications) وروابط عميقة",
-            "دعم العمل دون اتصال بالإنترنت (Offline-First)",
+            "تطبيق موحد لنظامي iOS و Android بقاعدة كود واحدة عبر Flutter",
+            "معمارية برمجية نظيفة (Clean Architecture & Bloc/Riverpod)",
+            "تكامل الميزات المتقدمة (الإشعارات الفورية، Offline-First، والخرائط)",
           ],
         },
         {
           id: 3,
-          title: "لوحات التحكم وإدارة المحتوى",
+          title: "لوحات التحكم وإدارة الأنظمة (Admin Panels)",
           description:
-            "أدوات داخلية قوية ولوحات إدارة مخصصة بمكونات قابلة لإعادة الاستخدام وإدارة دقيقة للصلاحيات والأدوار للمستخدمين.",
+            "تطوير لوحات تحكم متطورة وبوابات إدارة مخصصة باستخدام Laravel Blade أو React/Next.js، بمكونات قابلة لإعادة الاستخدام وإدارة دقيقة للأدوار والصلاحيات (RBAC).",
           bullets: [
-            "لوحات إدارة مخصصة لاحتياجات فريق العمل",
-            "جداول بيانات تفاعلية مع تصدير وفلاتر متقدمة",
-            "نظام تسجيل دخول موثوق وصلاحيات متدرجة (RBAC)",
+            "لوحات تحكم وإدارة مخصصة لاحتياجات فريق العمل والشركات",
+            "جداول بيانات تفاعلية مع فلاتر ذكية وتصدير التقارير (Excel/PDF)",
+            "إدارة شاملة للأدوار والصلاحيات وتتبع سجلات العمليات (Audit Logs)",
           ],
         },
         {
           id: 4,
-          title: "واجهات البرمجة والخلفيات السحابية",
+          title: "واجهات البرمجة، الخوادم وإدارة السيرفرات",
           description:
-            "بناء خوادم وواجهات برمجية RESTful قوية بـ Node.js و Express مع قواعد بيانات SQL أو MongoDB ومهام مجدولة وتكامل آمن.",
+            "هندسة وبناء واجهات برمجية RESTful و WebSockets قوية بـ PHP (Laravel) و Node.js، مع قواعد بيانات MySQL/NoSQL، وإدارة وتهيئة السيرفرات والاستضافات (Hostinger & VPS).",
           bullets: [
-            "تصميم وتوثيق واجهات برمجية REST APIs معيارية",
-            "تصميم وهيكلة قواعد البيانات (SQL & NoSQL)",
-            "معالجة المهام الخلفية وخطافات الويب (Webhooks)",
+            "تصميم وتوثيق واجهات برمجية معيارية (REST APIs & WebSockets)",
+            "هيكلة وتحسين أداء قواعد البيانات العلائقية (MySQL)",
+            "إدارة وتهيئة خوادم الإنتاج والاستضافات (Hostinger & Cloud Deployments)",
           ],
         },
       ],
