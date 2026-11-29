@@ -2,6 +2,7 @@
 
 import { useRef, type FC } from "react";
 import { motion, useInView } from "motion/react";
+import { Gauge, Zap, Sparkles } from "lucide-react";
 import { fadeInUp } from "@/animations/scroll-animations";
 import { HERO_NAME } from "@/constants/hero-constants";
 import { useLanguage } from "@/context/language-context";
@@ -36,18 +37,18 @@ export const AboutBio: FC = () => {
       {/* Engineering Standards & Performance Badges */}
       <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-2.5">
         <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+          <Gauge className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
           <span className="font-semibold text-white">100/100</span>
           <span className="text-neutral-400">{isAr ? "أداء قياسي (Lighthouse)" : "Lighthouse Performance"}</span>
         </div>
 
         <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
-          <span className="text-cyan-400">⚡</span>
+          <Zap className="h-3.5 w-3.5 text-cyan-400 fill-cyan-400/20 shrink-0" />
           <span className="font-medium text-white">{isAr ? "معمارية برمجية نظيفة (Clean Architecture)" : "Clean Architecture & SOLID"}</span>
         </div>
 
         <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
-          <span className="text-mint">✦</span>
+          <Sparkles className="h-3.5 w-3.5 text-mint shrink-0" />
           <span className="font-medium text-white">{isAr ? "سلاسة عرض 60/120 FPS" : "60/120 FPS Fluid"}</span>
         </div>
       </div>

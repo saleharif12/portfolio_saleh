@@ -2,6 +2,7 @@
 
 import { type FC } from "react";
 import { motion } from "motion/react";
+import { Zap } from "lucide-react";
 import { revealProps } from "@/animations/scroll-animations";
 import {
   CONTACT_EMAIL,
@@ -32,8 +33,9 @@ export const ContactDetails: FC = () => {
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-mint shadow-[0_0_8px_#57db96]" />
         </span>
         <div className="flex flex-col text-xs">
-          <span className="font-semibold text-white">
-            {isAr ? "⚡ سرعة رد فائقة: في أقل من ساعتين" : "⚡ Fast Response: Under 2 Hours"}
+          <span className="font-semibold text-white inline-flex items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-mint fill-mint/20 shrink-0" />
+            {isAr ? "سرعة رد فائقة: في أقل من ساعتين" : "Fast Response: Under 2 Hours"}
           </span>
           <span className="text-[11px] text-neutral-400 mt-0.5">
             {isAr ? "جاهز لبدء مشروعك ومتاح للتعاقد الفوري" : "Available for freelance contracts & new projects worldwide"}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useCallback, useEffect, type FC } from "react";
+import { useState, useCallback, useEffect, type FC, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
+import { Sparkles, Globe, Smartphone, Zap } from "lucide-react";
 import { MY_PROJECTS } from "@/constants/projects-constants";
 import { formatCounter, padIndex } from "@/helpers/format-helpers";
 import { type ProjectListProps } from "@/types/project-types";
@@ -20,11 +21,11 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
 
-  const categories = [
-    { id: "all" as const, label: t.projects.filterAll, icon: "✦" },
-    { id: "web" as const, label: t.projects.filterWeb, icon: "🌐" },
-    { id: "mobile" as const, label: t.projects.filterMobile, icon: "📱" },
-    { id: "fullstack" as const, label: t.projects.filterFullStack, icon: "⚡" },
+  const categories: { id: ProjectCategory; label: string; icon: ReactNode }[] = [
+    { id: "all", label: t.projects.filterAll, icon: <Sparkles className="h-3.5 w-3.5" /> },
+    { id: "web", label: t.projects.filterWeb, icon: <Globe className="h-3.5 w-3.5" /> },
+    { id: "mobile", label: t.projects.filterMobile, icon: <Smartphone className="h-3.5 w-3.5" /> },
+    { id: "fullstack", label: t.projects.filterFullStack, icon: <Zap className="h-3.5 w-3.5" /> },
   ];
 
   const currentList = selectedCategory === "all"
