@@ -15,7 +15,7 @@ export const HeroText: FC = () => {
     <div className="z-10 text-center lg:text-start w-full">
       <div className="flex-col items-center lg:items-start hidden md:flex">
         <div
-          className="reveal inline-flex items-center gap-2 self-center lg:self-start rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-3.5 py-1.5 mb-5 lg:mb-6"
+          className="reveal inline-flex items-center gap-2 self-center lg:self-start rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md px-3.5 py-1.5 mb-4 lg:mb-5"
           style={delay(0.05)}
         >
           <span className="relative flex h-2 w-2">
@@ -28,7 +28,7 @@ export const HeroText: FC = () => {
         </div>
 
         <h1
-          className="reveal text-2xl lg:text-3xl font-medium text-neutral-200"
+          className="reveal text-xl lg:text-2xl xl:text-3xl font-medium text-neutral-200"
           style={delay(0.12)}
         >
           {t.hero.greeting}{" "}
@@ -38,28 +38,28 @@ export const HeroText: FC = () => {
         </h1>
 
         <p
-          className="reveal text-4xl md:text-5xl xl:text-6xl font-bold mt-2 text-gradient leading-tight"
+          className="reveal text-3xl md:text-4xl xl:text-[2.85rem] 2xl:text-5xl font-bold mt-1.5 text-gradient leading-[1.15]"
           style={delay(0.19)}
         >
           {t.hero.role} <br />
           {t.hero.crafting}
         </p>
 
-        <div className="reveal max-w-full" style={delay(0.26)}>
+        <div className="reveal max-w-full my-0.5" style={delay(0.26)}>
           <FlipWords
             words={[...t.hero.flipWords]}
-            className="font-black text-white text-5xl md:text-6xl xl:text-7xl 2xl:text-8xl"
+            className="font-black text-white text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl leading-tight"
           />
         </div>
 
         <p
-          className="reveal text-2xl md:text-3xl xl:text-4xl font-semibold text-neutral-300 mt-1"
+          className="reveal text-xl md:text-2xl xl:text-3xl font-semibold text-neutral-300"
           style={delay(0.33)}
         >
           {t.hero.subheading}
         </p>
 
-        <div className="reveal flex flex-wrap justify-center lg:justify-start gap-4 mt-8 lg:mt-10" style={delay(0.4)}>
+        <div className="reveal flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mt-6 lg:mt-7" style={delay(0.4)}>
           <a href="#contact" className="btn-primary">
             <span>{t.hero.hireMe}</span>
             <span aria-hidden>{arrow}</span>

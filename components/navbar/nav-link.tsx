@@ -27,7 +27,7 @@ export const NavLink: FC<NavLinkProps> = ({
         href={href}
         onClick={handleClick}
         aria-current={active ? "page" : undefined}
-        className={`relative inline-flex items-center px-3.5 py-1.5 text-xs md:text-sm font-medium transition-all duration-300 rounded-full cursor-pointer select-none ${
+        className={`relative inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 text-xs xl:text-sm font-medium transition-all duration-300 rounded-full cursor-pointer select-none ${
           active
             ? "text-white font-semibold"
             : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"

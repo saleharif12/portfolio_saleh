@@ -16,6 +16,6 @@ export const NavBrand: FC = () => (
     <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-sm font-bold text-white shadow-sm backdrop-blur-md transition-transform group-hover:scale-105">
       {HERO_NAME.charAt(0)}
     </span>
-    <span className="hidden sm:inline">{HERO_NAME}</span>
+    <span className="hidden sm:inline whitespace-nowrap">{HERO_NAME}</span>
   </a>
 );

@@ -7,8 +7,21 @@ import { useLanguage } from "@/context/language-context";
 
 export const BrandBadge: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const { t, arrow } = useLanguage();
+
+  // Show only after scrolling past top of Hero so it never overlaps Hero CTA buttons
+  useEffect(() => {
+    const onScroll = () => {
+      const visible = window.scrollY > 320;
+      setIsVisible(visible);
+      if (!visible) setIsOpen(false);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close when clicking outside
   useEffect(() => {
@@ -23,6 +36,8 @@ export const BrandBadge: FC = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  if (!isVisible) return null;
 
   return (
     <div ref={containerRef} className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 select-none">
