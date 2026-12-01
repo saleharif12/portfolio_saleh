@@ -19,53 +19,53 @@ export const AboutBio: FC = () => {
       animate={inView ? "visible" : "hidden"}
       variants={fadeInUp}
       transition={{ duration: 0.7 }}
-      className="glass gradient-border p-8 md:p-10 lg:col-span-7"
+      className="glass gradient-border p-5 sm:p-8 md:p-10 lg:col-span-7"
     >
-      <p className="mb-3 text-sm uppercase tracking-[0.25em] text-neutral-400">
+      <p className="mb-3 text-xs sm:text-sm uppercase tracking-[0.25em] text-neutral-400">
         {t.about.whoIAm}
       </p>
-      <h3 className="mb-4 text-2xl font-bold md:text-3xl">
+      <h3 className="mb-4 text-xl sm:text-2xl font-bold md:text-3xl">
         {HERO_NAME} · {t.about.location}
       </h3>
-      <p className="text-base leading-relaxed text-neutral-300 md:text-lg">
+      <p className="text-sm sm:text-base leading-relaxed text-neutral-300 md:text-lg">
         {t.about.bioP1}
       </p>
-      <p className="mt-4 leading-relaxed text-neutral-400">
+      <p className="mt-4 text-sm sm:text-base leading-relaxed text-neutral-400">
         {t.about.bioP2}
       </p>
 
       {/* Engineering Standards & Performance Badges */}
       <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-2.5">
-        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs text-neutral-300 backdrop-blur-md">
           <Gauge className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
           <span className="font-semibold text-white">100/100</span>
           <span className="text-neutral-400">{isAr ? "أداء قياسي (Lighthouse)" : "Lighthouse Performance"}</span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs text-neutral-300 backdrop-blur-md">
           <Zap className="h-3.5 w-3.5 text-cyan-400 fill-cyan-400/20 shrink-0" />
           <span className="font-medium text-white">{isAr ? "معمارية برمجية نظيفة (Clean Architecture)" : "Clean Architecture & SOLID"}</span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-neutral-300 backdrop-blur-md">
+        <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs text-neutral-300 backdrop-blur-md">
           <Sparkles className="h-3.5 w-3.5 text-mint shrink-0" />
           <span className="font-medium text-white">{isAr ? "سلاسة عرض 60/120 FPS" : "60/120 FPS Fluid"}</span>
         </div>
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href="#contact" className="btn-primary">
+      <div className="mt-7 sm:mt-8 flex flex-wrap gap-2.5 sm:gap-3">
+        <a href="#contact" className="btn-primary w-full sm:w-auto justify-center">
           <span>{t.about.startProject}</span>
           <span aria-hidden>{arrow}</span>
         </a>
-        <a href="#work" className="btn-ghost">
+        <a href="#work" className="btn-ghost flex-1 sm:flex-initial justify-center">
           <span>{t.about.seePastWork}</span>
         </a>
         <a
           href="/Saleh_Arif_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-ghost inline-flex items-center gap-2"
+          className="btn-ghost flex-1 sm:flex-initial inline-flex items-center justify-center gap-2"
         >
           <svg
             className="h-4 w-4 opacity-80"

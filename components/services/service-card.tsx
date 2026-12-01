@@ -91,14 +91,14 @@ export const ServiceCard: FC<ServiceCardProps> = ({ service, index }) => {
       className="h-full"
     >
       <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-xl group hover:border-white/25 hover:bg-white/[0.04] hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]">
-        <article className="relative flex flex-col justify-between h-full p-7 md:p-9">
+        <article className="relative flex flex-col justify-between h-full p-5 sm:p-7 md:p-9">
           {/* Corner Ambient Glow */}
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.02] blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:bg-white/[0.06]" />
 
           <div>
             {/* Top Header Row */}
             <div className="flex items-center justify-between">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] text-white shadow-inner transition-transform duration-300 group-hover:scale-105 group-hover:border-white/30 group-hover:bg-white/10">
+              <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] text-white shadow-inner transition-transform duration-300 group-hover:scale-105 group-hover:border-white/30 group-hover:bg-white/10">
                 {SERVICE_ICONS[service.id] ?? (
                   <img src={service.icon} alt="" className="h-6 w-6 opacity-80" />
                 )}
@@ -109,15 +109,15 @@ export const ServiceCard: FC<ServiceCardProps> = ({ service, index }) => {
             </div>
 
             {/* Title & Description */}
-            <h3 className="mt-6 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            <h3 className="mt-5 sm:mt-6 text-xl sm:text-2xl font-bold tracking-tight text-white md:text-3xl">
               {service.title}
             </h3>
-            <p className="mt-3 text-sm md:text-base leading-relaxed text-neutral-400">
+            <p className="mt-2.5 sm:mt-3 text-sm md:text-base leading-relaxed text-neutral-400">
               {service.description}
             </p>
 
             {/* What's Included */}
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <p className="text-[10px] uppercase tracking-[0.28em] text-neutral-400 font-semibold mb-3">
                 {isAr ? "ما تشمله الخدمة" : "What's included"}
               </p>
@@ -125,9 +125,9 @@ export const ServiceCard: FC<ServiceCardProps> = ({ service, index }) => {
                 {service.bullets.map((bullet) => (
                   <span
                     key={bullet}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-neutral-300 transition-colors group-hover:border-white/15 group-hover:bg-white/[0.05]"
+                    className="inline-flex max-w-full items-start sm:items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-neutral-300 leading-snug transition-colors group-hover:border-white/15 group-hover:bg-white/[0.05]"
                   >
-                    <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-mint shadow-[0_0_8px_rgba(87,219,150,0.8)]" />
+                    <span className="mt-1 sm:mt-0 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-mint shadow-[0_0_8px_rgba(87,219,150,0.8)]" />
                     <span>{bullet}</span>
                   </span>
                 ))}
@@ -136,7 +136,7 @@ export const ServiceCard: FC<ServiceCardProps> = ({ service, index }) => {
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-8 pt-5 border-t border-white/[0.08]">
+          <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/[0.08]">
             <a
               href="#contact"
               className="inline-flex items-center gap-3 text-sm font-semibold text-neutral-300 transition-colors group-hover:text-white"

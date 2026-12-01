@@ -80,7 +80,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
   return (
     <div className="c-space mt-10 md:mt-12">
       {/* Category Filter Tabs Bar */}
-      <div className="mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-1.5 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl max-w-2xl mx-auto shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+      <div className="mb-6 sm:mb-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-2.5 p-1.5 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl max-w-2xl mx-auto shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
         {categories.map((cat) => {
           const isSelected = selectedCategory === cat.id;
           const count = cat.id === "all"
@@ -92,7 +92,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
               key={cat.id}
               type="button"
               onClick={() => handleCategoryChange(cat.id)}
-              className={`relative px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+              className={`relative px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
                 isSelected
                   ? "text-neutral-900 shadow-lg"
                   : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
@@ -124,9 +124,9 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
       </div>
 
       {/* Top Navigation & Controls Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8 pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6 sm:mb-8 pb-4 border-b border-white/[0.08]">
         {/* Project Selector Pills */}
-        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full lg:w-auto">
           {currentList.map((item, idx) => {
             const isCurrent = idx === activeIndex;
             const itemOrigIdx = MY_PROJECTS.findIndex((p) => p.id === item.id);
@@ -162,7 +162,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
         </div>
 
         {/* Arrow Controls, Play/Pause & Counter */}
-        <div className="flex items-center justify-between sm:justify-end gap-3 flex-shrink-0 w-full sm:w-auto pt-1 sm:pt-0">
+        <div className="flex items-center justify-between lg:justify-end gap-3 flex-shrink-0 w-full lg:w-auto pt-1 lg:pt-0">
           <span className="font-mono text-xs text-neutral-400 tracking-wider">
             <span className="text-white font-bold">{padIndex(activeIndex + 1)}</span> / {padIndex(total)}
           </span>
@@ -204,7 +204,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={() => setIsHovered(true)}
         onTouchEnd={() => setIsHovered(false)}
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-2xl p-6 md:p-10 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group"
+        className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-2xl p-4 sm:p-6 md:p-10 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] group"
       >
         {/* Subtle Ambient Light Glow */}
         <div
@@ -256,7 +256,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl leading-[1.1]">
+                <h3 className="mt-3 sm:mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl leading-[1.15]">
                   {projectTitle}
                 </h3>
 
@@ -280,12 +280,12 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className="btn-primary flex-1 sm:flex-initial justify-center"
                 >
                   <span>{t.projects.visitLive}</span>
                   <span aria-hidden>↗</span>
@@ -293,7 +293,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
                 <button
                   type="button"
                   onClick={() => onOpen(project)}
-                  className="btn-ghost"
+                  className="btn-ghost flex-1 sm:flex-initial justify-center"
                 >
                   <span>{isAr ? "دراسة الحالة" : "Case Study"}</span>
                 </button>
@@ -304,7 +304,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
             <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center">
               {project.type === "mobile" ? (
                 /* Sleek Smartphone (iPhone) Device Mockup */
-                <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[310px] rounded-[3rem] border-[6px] border-neutral-700/80 bg-neutral-950 p-2 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-300 group-hover:border-neutral-500/80 group-hover:scale-[1.02]">
+                <div className="relative mx-auto w-full max-w-[230px] sm:max-w-[280px] lg:max-w-[300px] rounded-[2.5rem] sm:rounded-[3rem] border-[5px] sm:border-[6px] border-neutral-700/80 bg-neutral-950 p-1.5 sm:p-2 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-300 group-hover:border-neutral-500/80 group-hover:scale-[1.02]">
                   {/* Dynamic Island Notch */}
                   <div className="absolute top-3 left-1/2 -translate-x-1/2 h-5 w-24 rounded-full bg-black z-30 flex items-center justify-between px-2.5 shadow-md">
                     <span className="h-2 w-2 rounded-full bg-neutral-900 border border-neutral-800" />
@@ -333,15 +333,15 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
                 /* Sleek macOS Browser Glass Window Mockup */
                 <div className="group/browser relative w-full overflow-hidden rounded-2xl border border-white/15 bg-midnight shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 hover:border-white/30">
                   {/* Browser Top Chrome */}
-                  <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]/90" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]/90" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]/90" />
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-3 sm:px-4 py-2.5 sm:py-3">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#ff5f56]/90" />
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#ffbd2e]/90" />
+                      <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#27c93f]/90" />
                     </div>
 
                     {/* URL Bar */}
-                    <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-neutral-400 max-w-[280px] w-full truncate justify-center">
+                    <div className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs text-neutral-400 max-w-[180px] sm:max-w-[280px] min-w-0 flex-1 truncate justify-center">
                       <svg
                         className="h-3 w-3 text-mint flex-shrink-0"
                         fill="none"
@@ -439,7 +439,7 @@ export const InteractiveShowcase: FC<ProjectListProps> = ({ onOpen }) => {
               key={item.id}
               type="button"
               onClick={() => handleSelect(idx)}
-              className={`flex flex-col text-left p-3.5 rounded-2xl border transition-all duration-300 cursor-pointer ${
+              className={`flex flex-col text-start p-3 sm:p-3.5 rounded-2xl border transition-all duration-300 cursor-pointer ${
                 isCurrent
                   ? "border-white/30 bg-white/[0.08] shadow-[0_4px_20px_rgba(255,255,255,0.1)] -translate-y-0.5"
                   : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"

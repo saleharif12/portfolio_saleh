@@ -41,7 +41,7 @@ export const Footer: FC = () => {
   };
 
   return (
-    <footer ref={ref} className="c-space pt-20 pb-10 relative overflow-hidden">
+    <footer ref={ref} className="c-space pt-14 sm:pt-20 pb-8 sm:pb-10 relative overflow-hidden">
       {/* Background Cosmic Ambient Light */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10">
         <div className="absolute left-1/2 -translate-x-1/2 bottom-[-40%] h-80 w-[85%] rounded-full bg-white/[0.03] blur-[160px]" />
@@ -52,7 +52,7 @@ export const Footer: FC = () => {
         initial={{ opacity: 0, y: 35 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#060814]/80 p-7 sm:p-10 md:p-12 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]"
+        className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#060814]/80 p-5 sm:p-8 md:p-12 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]"
       >
         {/* Top Rim Shimmer Highlight */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
@@ -82,21 +82,21 @@ export const Footer: FC = () => {
               {t.footer.bio}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3 w-full">
               {/* Modern Interactive Copy-to-Clipboard Email Capsule */}
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="group inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm text-neutral-200 backdrop-blur-md transition-all duration-300 hover:border-mint/50 hover:bg-white/[0.08] hover:shadow-[0_0_25px_rgba(87,219,150,0.2)] cursor-pointer"
+                className="group inline-flex max-w-full items-center gap-2 sm:gap-2.5 rounded-2xl border border-white/15 bg-white/[0.04] px-3 sm:px-4 py-2 text-xs sm:text-sm text-neutral-200 backdrop-blur-md transition-all duration-300 hover:border-mint/50 hover:bg-white/[0.08] hover:shadow-[0_0_25px_rgba(87,219,150,0.2)] cursor-pointer"
                 title="Click to copy email address"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/10 text-mint text-xs">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 text-mint text-xs">
                   ✉
                 </span>
-                <span className="font-mono text-white underline underline-offset-4 decoration-white/25 group-hover:decoration-mint transition-colors">
+                <span className="font-mono text-white underline underline-offset-4 decoration-white/25 group-hover:decoration-mint transition-colors truncate min-w-0">
                   {CONTACT_EMAIL}
                 </span>
-                <span className="rounded-lg border border-white/10 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-300 uppercase tracking-wider group-hover:text-mint group-hover:border-mint/40 transition-colors">
+                <span className="shrink-0 rounded-lg border border-white/10 bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-neutral-300 uppercase tracking-wider group-hover:text-mint group-hover:border-mint/40 transition-colors">
                   {isAr ? "نسخ" : "Copy"}
                 </span>
               </button>

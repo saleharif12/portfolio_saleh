@@ -25,7 +25,7 @@ export const BrandBadge: FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="fixed bottom-6 left-6 z-40 select-none">
+    <div ref={containerRef} className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 select-none">
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -33,7 +33,7 @@ export const BrandBadge: FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute bottom-14 left-0 w-72 rounded-2xl border border-white/20 bg-[#080b18]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl text-left"
+            className="absolute bottom-14 left-0 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-white/20 bg-[#080b18]/95 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl text-start"
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">

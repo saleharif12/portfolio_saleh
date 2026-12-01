@@ -52,8 +52,8 @@ export const Navbar: FC = () => {
             <NavBrand />
           </div>
 
-          {/* Centered Navigation Floating Island - Strictly Fixed in the Center */}
-          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 pointer-events-auto">
+          {/* Centered Navigation Floating Island - Shown on lg+ (1024px+) to prevent overlap on tablets */}
+          <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 pointer-events-auto">
             <ul className="flex items-center gap-1 rounded-full border border-white/15 bg-[#060814]/80 p-1.5 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -66,33 +66,36 @@ export const Navbar: FC = () => {
             </ul>
           </nav>
 
-          {/* Right Controls: Modern Language Switcher, Resume & Hire Me */}
-          <div className="hidden items-center gap-3 md:flex z-20">
+          {/* Desktop Right Controls: Language Switcher, Resume & Collaborate */}
+          <div className="hidden items-center gap-2.5 lg:flex z-20">
             <LanguageToggle />
             <a
               href="/Saleh_Arif_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors px-3.5 py-1.5 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/[0.04]"
+              className="hidden xl:inline-flex text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors px-3.5 py-1.5 rounded-full border border-white/10 hover:border-white/25 hover:bg-white/[0.04] whitespace-nowrap"
             >
               {t.nav.resume}
             </a>
             <HireMeButton label={t.nav.hireMe} />
           </div>
 
-          {/* Mobile Right Controls: Language Toggle + Hamburger */}
-          <div className="flex items-center gap-2.5 md:hidden z-20">
+          {/* Mobile & Tablet Controls (< lg): Language Toggle + Tablet CTA + Hamburger */}
+          <div className="flex items-center gap-2 sm:gap-3 lg:hidden z-20">
             <LanguageToggle />
+            <div className="hidden sm:block">
+              <HireMeButton label={t.nav.hireMe} />
+            </div>
             <button
               type="button"
               onClick={() => setIsOpen((open) => !open)}
-              className="flex cursor-pointer text-neutral-300 hover:text-white p-1"
+              className="flex cursor-pointer text-neutral-300 hover:text-white p-1.5 rounded-xl border border-white/10 bg-white/[0.04]"
               aria-label="Toggle menu"
               aria-expanded={isOpen}
             >
               <img
                 src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
-                className="h-6 w-6"
+                className="h-5 w-5 sm:h-6 sm:w-6"
                 alt=""
               />
             </button>

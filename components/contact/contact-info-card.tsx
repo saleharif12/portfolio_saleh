@@ -24,11 +24,11 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
 
   const body = (
     <>
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] text-white shadow-inner transition-transform duration-300 group-hover:scale-105 group-hover:border-white/30 group-hover:bg-white/10">
+      <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] text-white shadow-inner transition-transform duration-300 group-hover:scale-105 group-hover:border-white/30 group-hover:bg-white/10">
         {icon}
       </div>
-      <div className="overflow-hidden flex-1">
-        <p className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-semibold">
+      <div className="overflow-hidden flex-1 min-w-0">
+        <p className="text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-neutral-400 font-semibold truncate">
           {label}
         </p>
         <p className="truncate text-sm md:text-base font-medium text-white transition-colors group-hover:text-white mt-0.5">
@@ -52,7 +52,7 @@ export const ContactInfoCard: FC<ContactInfoCardProps> = ({
   );
 
   const className =
-    "glass gradient-border flex items-center gap-4 p-4 md:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.05]";
+    "glass gradient-border flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 md:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.05]";
 
   if (href) {
     return (

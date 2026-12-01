@@ -23,7 +23,7 @@ export const LanguageToggle: FC<LanguageToggleProps> = ({
       aria-label="Language selection"
     >
       {/* Precision Vector Globe Icon */}
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.06] border border-white/10 text-mint shadow-inner mr-1">
+      <span className="hidden min-[380px]:flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.06] border border-white/10 text-mint shadow-inner mr-1">
         <svg
           className="h-3.5 w-3.5 opacity-90 transition-transform duration-700 group-hover:rotate-45"
           viewBox="0 0 24 24"

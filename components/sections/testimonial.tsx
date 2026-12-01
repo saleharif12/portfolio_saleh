@@ -20,7 +20,7 @@ const ReviewCard: FC<Review & { isAr?: boolean }> = ({ name, role, body, accent,
   <figure
     dir={isAr ? "rtl" : "ltr"}
     className={twMerge(
-      "relative h-full w-[280px] sm:w-80 shrink-0 cursor-default overflow-hidden rounded-2xl border border-white/10 bg-[#090d1c]/80 backdrop-blur-xl p-5 sm:p-6 transition-all hover:border-white/25 hover:bg-white/[0.04] hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]",
+      "relative h-full w-[265px] sm:w-80 shrink-0 cursor-default overflow-hidden rounded-2xl border border-white/10 bg-[#090d1c]/80 backdrop-blur-xl p-4 sm:p-6 transition-all hover:border-white/25 hover:bg-white/[0.04] hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]",
       isAr ? "text-right" : "text-left"
     )}
   >
@@ -73,7 +73,7 @@ export const Testimonial: FC = () => {
     <section
       ref={ref}
       id="testimonials"
-      className="relative section-spacing overflow-hidden py-10"
+      className="relative section-spacing overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-72 w-[60%] rounded-full bg-white/[0.02] blur-[140px]" />

@@ -3,6 +3,7 @@ export interface NavLinkProps {
   label: string;
   active: boolean;
   onClick?: () => void;
+  layoutId?: string;
 }
 
 export interface HireMeButtonProps {

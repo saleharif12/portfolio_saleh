@@ -23,7 +23,7 @@ export const BudgetField: FC<BudgetFieldProps> = ({ value, onChange }) => {
               type="button"
               onClick={() => onChange(active ? "" : option.value)}
               aria-pressed={active}
-              className={`group relative rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 cursor-pointer ${
+              className={`group relative rounded-full border px-3.5 py-2 sm:px-4 text-xs font-medium transition-all duration-300 cursor-pointer ${
                 active
                   ? "border-white/40 text-neutral-900 font-semibold"
                   : "border-white/10 bg-white/[0.02] text-neutral-300 hover:border-white/25 hover:bg-white/[0.05]"

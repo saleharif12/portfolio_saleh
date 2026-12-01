@@ -50,7 +50,7 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
         {/* Scrollable Modal Content */}
         <div className="overflow-y-auto scrollbar-thin">
           {/* Top Device Showcase Banner */}
-          <div className="relative p-6 sm:p-8 bg-gradient-to-b from-white/[0.06] via-transparent to-transparent border-b border-white/10 flex items-center justify-center overflow-hidden">
+          <div className="relative p-4 sm:p-8 bg-gradient-to-b from-white/[0.06] via-transparent to-transparent border-b border-white/10 flex items-center justify-center overflow-hidden">
             {/* Ambient Background Aura */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(51,194,204,0.18),transparent_70%)]" />
 
@@ -110,7 +110,7 @@ export const ProjectDetails: FC<ProjectDetailsProps> = ({
           </div>
 
           {/* Modal Body Info */}
-          <div className="p-6 sm:p-8">
+          <div className="p-5 sm:p-8">
             <div className="flex items-center gap-2 mb-2">
               <span className="h-2 w-2 rounded-full bg-mint shadow-[0_0_8px_rgba(87,219,150,0.8)]" />
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">

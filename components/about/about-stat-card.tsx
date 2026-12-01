@@ -38,12 +38,12 @@ export const AboutStatCard: FC<Stat & { index: number }> = ({
       animate={inView ? "visible" : "hidden"}
       variants={fadeInUp}
       transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-      className="glass gradient-border p-6 md:p-7 group transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04]"
+      className="glass gradient-border p-4 sm:p-6 md:p-7 group transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04]"
     >
-      <p className="text-4xl font-extrabold text-gradient md:text-5xl tabular-nums tracking-tight">
+      <p className="text-3xl sm:text-4xl font-extrabold text-gradient md:text-5xl tabular-nums tracking-tight">
         {targetNum !== null ? `${prefix}${currentVal}${suffix}` : value}
       </p>
-      <p className="mt-2 text-sm text-neutral-400 md:text-base font-medium">
+      <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-neutral-400 md:text-base font-medium leading-snug">
         {label}
       </p>
     </motion.div>

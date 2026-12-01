@@ -11,6 +11,7 @@ export const NavLink: FC<NavLinkProps> = ({
   label,
   active,
   onClick,
+  layoutId = "active-nav-pill",
 }) => {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (href.startsWith("#")) {
@@ -34,7 +35,7 @@ export const NavLink: FC<NavLinkProps> = ({
       >
         {active && (
           <motion.span
-            layoutId="active-nav-pill"
+            layoutId={layoutId}
             transition={SPRING_SNAPPY}
             className="absolute inset-0 rounded-full bg-white/10 border border-white/20 shadow-inner"
           />

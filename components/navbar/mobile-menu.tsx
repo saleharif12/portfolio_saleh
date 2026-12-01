@@ -41,10 +41,10 @@ export const MobileMenu: FC<MobileMenuProps> = ({ open, active, onClose }) => {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
-          className="block overflow-hidden border-t border-white/10 bg-primary/95 text-center backdrop-blur-xl md:hidden"
+          className="block overflow-hidden border-t border-white/10 bg-primary/95 text-center backdrop-blur-xl lg:hidden max-h-[calc(100svh-4.5rem)] overflow-y-auto"
         >
-          <nav className="py-5">
-            <ul className="nav-ul">
+          <nav className="py-5 max-w-md mx-auto">
+            <ul className="nav-ul sm:flex-col sm:gap-2">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.href}
@@ -52,20 +52,23 @@ export const MobileMenu: FC<MobileMenuProps> = ({ open, active, onClose }) => {
                   label={getNavLabel(item.href, item.label)}
                   active={active === item.href}
                   onClick={onClose}
+                  layoutId="mobile-nav-pill"
                 />
               ))}
             </ul>
-            <div className="mt-4 px-6 flex flex-col gap-3">
+            <div className="mt-5 px-6 flex flex-col gap-3">
               <a
                 href="/Saleh_Arif_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="w-full text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors py-2 rounded-full border border-white/15 bg-white/[0.04] text-center"
+                className="w-full text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-center"
               >
                 {t.nav.resume}
               </a>
-              <HireMeButton full onClick={onClose} label={t.nav.hireMe} />
+              <div className="sm:hidden">
+                <HireMeButton full onClick={onClose} label={t.nav.hireMe} />
+              </div>
             </div>
           </nav>
         </motion.div>

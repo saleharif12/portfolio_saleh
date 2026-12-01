@@ -27,7 +27,7 @@ export const Services: FC = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="c-space section-spacing relative overflow-visible"
+      className="c-space section-spacing relative overflow-hidden"
     >
       <motion.div
         aria-hidden

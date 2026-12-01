@@ -129,6 +129,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
+  overflow-x: clip;
 }
 
 section[id] {
@@ -145,7 +146,7 @@ body {
   background: #030412;
   font-family: var(--font-funnel-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: white;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* RTL Typography & Direction Polish */
@@ -194,7 +195,7 @@ html {
 }
 
 .c-space {
-  @apply sm:px-10 px-5 lg:px-15;
+  @apply mx-auto max-w-7xl px-4 sm:px-8 lg:px-14;
 }
 
 .hover-animation {
@@ -202,11 +203,11 @@ html {
 }
 
 .section-spacing {
-  @apply min-h-screen mt-20 md:mt-30;
+  @apply py-16 sm:py-20 md:py-24 lg:py-28;
 }
 
 .text-heading {
-  @apply font-bold text-3xl md:text-5xl tracking-tight;
+  @apply font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.15];
 }
 
 .text-eyebrow {
@@ -278,7 +279,7 @@ html {
 }
 
 .btn-primary {
-  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 text-sm md:text-base font-semibold rounded-full cursor-pointer overflow-hidden text-neutral-900 transition-all duration-300 hover:-translate-y-0.5;
+  @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-sm md:text-base font-semibold rounded-full cursor-pointer overflow-hidden text-neutral-900 transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap;
   background: #ffffff;
   box-shadow: 0 4px 20px -2px rgba(255, 255, 255, 0.3);
 }
@@ -299,7 +300,7 @@ html {
 }
 
 .btn-ghost {
-  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 text-sm md:text-base font-medium rounded-full cursor-pointer text-white border border-white/15 bg-white/[0.04] backdrop-blur-md transition-all duration-300 hover:bg-white/[0.08] hover:-translate-y-0.5;
+  @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-sm md:text-base font-medium rounded-full cursor-pointer text-white border border-white/15 bg-white/[0.04] backdrop-blur-md transition-all duration-300 hover:bg-white/[0.08] hover:-translate-y-0.5 whitespace-nowrap;
 }
 
 .grid-1 {

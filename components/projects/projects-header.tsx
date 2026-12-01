@@ -9,7 +9,7 @@ export const ProjectsHeader: FC<{ total: number }> = ({ total }) => {
   const { t } = useLanguage();
 
   return (
-    <div className="c-space pt-24 md:pt-32">
+    <div className="c-space pt-16 sm:pt-20 md:pt-24 lg:pt-28">
       <SectionHeader
         eyebrow={`${t.projects.badge} · ${padIndex(total)}`}
         title={

@@ -29,7 +29,7 @@ export const SkillsMarquee: FC = () => {
         <p className="text-eyebrow">
           {t.about.toolkit} · {SKILL_CHIPS.length} {isAr ? "تقنية هندسية" : "Technologies"}
         </p>
-        <div className="ml-6 h-px flex-1 bg-gradient-to-r from-white/15 via-white/5 to-transparent" />
+        <div className="ms-6 h-px flex-1 bg-gradient-to-r rtl:bg-gradient-to-l from-white/15 via-white/5 to-transparent" />
       </motion.div>
 
       <div className="relative overflow-hidden">

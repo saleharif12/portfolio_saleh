@@ -22,7 +22,7 @@ export const FlipWords: FC<FlipWordsProps> = ({
   }, [duration, words.length]);
 
   return (
-    <span className={twMerge("relative z-10 inline-grid text-left", className)}>
+    <span className={twMerge("relative z-10 inline-grid max-w-full", className)}>
       {/* Every word sits in the one grid cell, so the row is always as wide as
           the widest of them. Without this the hero reflows on each swap, and
           a word that paints a larger block than its predecessor becomes a new

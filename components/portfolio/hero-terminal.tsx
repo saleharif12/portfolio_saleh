@@ -105,7 +105,7 @@ export const HeroTerminal: FC = () => {
         className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#080b16]/85 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:border-white/25"
       >
         {/* macOS Chrome Header Bar */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-3.5 sm:px-4 py-2.5 sm:py-3">
           {/* Traffic Light Dots */}
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-[#ff5f56] shadow-[0_0_6px_rgba(255,95,86,0.6)]" />
@@ -149,7 +149,7 @@ export const HeroTerminal: FC = () => {
         {/* Code Content Area (Strictly LTR for syntax purity) */}
         <div
           dir="ltr"
-          className="p-5 font-mono text-[12px] sm:text-[13px] leading-relaxed overflow-x-auto scrollbar-none text-left"
+          className="p-3.5 sm:p-5 font-mono text-[11px] sm:text-[13px] leading-relaxed overflow-x-auto scrollbar-none text-left"
         >
           {DART_CODE_LINES.slice(0, visibleLinesCount).map((line) => (
             <div key={line.num} className="flex items-start gap-4">
@@ -237,7 +237,7 @@ export const HeroTerminal: FC = () => {
         </div>
 
         {/* Bottom Interactive Terminal Status Bar */}
-        <div className="border-t border-white/10 bg-white/[0.02] px-5 py-3 flex items-center justify-between text-xs">
+        <div className="border-t border-white/10 bg-white/[0.02] px-3.5 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 rounded-full bg-mint animate-ping opacity-75" />

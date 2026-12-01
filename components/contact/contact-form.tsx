@@ -46,7 +46,7 @@ export const ContactForm: FC = () => {
           pointerX.set(((event.clientX - bounds.left) / bounds.width) * 100);
           pointerY.set(((event.clientY - bounds.top) / bounds.height) * 100);
         }}
-        className="glass gradient-border relative overflow-hidden rounded-3xl p-7 md:p-10 lg:col-span-7"
+        className="glass gradient-border relative overflow-hidden rounded-3xl p-5 sm:p-7 md:p-10 lg:col-span-7"
       >
         <motion.div
           aria-hidden
@@ -54,7 +54,7 @@ export const ContactForm: FC = () => {
           className="pointer-events-none absolute inset-0"
         />
 
-        <div className="relative mb-7 flex items-end justify-between gap-6">
+        <div className="relative mb-6 sm:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
           <div>
             <p className="text-eyebrow">{isAr ? "طلب مشروع أو تعاقد" : "Place an order"}</p>
             <h3 className="mt-1 text-xl font-bold md:text-2xl text-white">

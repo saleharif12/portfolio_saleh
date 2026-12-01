@@ -11,7 +11,7 @@ export const Projects: FC = () => {
   const [active, setActive] = useState<Project | null>(null);
 
   return (
-    <section id="work" className="relative pb-24 md:pb-32">
+    <section id="work" className="relative pb-16 sm:pb-24 md:pb-28">
       <ProjectsHeader total={MY_PROJECTS.length} />
       <InteractiveShowcase onOpen={setActive} />
 

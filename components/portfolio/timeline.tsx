@@ -43,15 +43,15 @@ const ExperienceCard: FC<{ item: Experience; index: number; total: number }> = (
 
       {/* Main Glass Experience Card with 3D Tilt & Spotlight */}
       <SpotlightCard className="rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-all duration-300 hover:border-white/25 hover:bg-white/[0.04] hover:shadow-[0_20px_45px_-15px_rgba(0,0,0,0.7)]">
-        <div className="relative p-6 md:p-8">
+        <div className="relative p-5 sm:p-6 md:p-8">
           {/* Corner Ambient Glow */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-white/[0.02] blur-3xl transition-all duration-500 group-hover:bg-white/[0.06] group-hover:scale-125" />
 
           {/* Header Row: Title & Date Pill */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white md:text-3xl">
                   {item.title}
                 </h3>
                 {isPresent && (

@@ -15,7 +15,7 @@ export const Alert: FC<AlertProps> = ({ type, text }) => {
 
   return (
     <motion.div
-      className="fixed z-50 flex items-center justify-center bottom-5 right-5"
+      className="fixed z-50 flex items-center justify-center bottom-20 inset-x-4 sm:inset-x-auto sm:bottom-5 sm:right-5 max-w-md"
       initial="hidden"
       animate="visible"
       exit="exit"

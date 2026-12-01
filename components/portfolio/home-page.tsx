@@ -26,7 +26,7 @@ export const HomePage: FC = () => (
     <ToastContainer />
     <BrandBadge />
     <BackToTop />
-    <div id="site-content" className="relative z-10 w-full">
+    <div id="site-content" className="relative z-10 w-full overflow-x-clip">
       <Navbar />
       <Hero />
       <About />

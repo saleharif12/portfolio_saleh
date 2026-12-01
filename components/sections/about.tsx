@@ -47,9 +47,9 @@ export const About: FC = () => {
         }
       />
 
-      <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <div className="mt-10 md:mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <AboutBio />
-        <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3 sm:gap-4 lg:col-span-5">
           {t.about.stats.map((stat, index) => (
             <AboutStatCard key={stat.label} {...stat} index={index} />
           ))}

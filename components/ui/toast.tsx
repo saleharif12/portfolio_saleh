@@ -41,7 +41,7 @@ export const ToastContainer: FC = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 rounded-full border border-white/20 bg-[#080c1a]/95 px-5 py-2.5 text-xs md:text-sm font-medium text-white shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl pointer-events-none"
+          className="fixed bottom-20 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 max-w-[calc(100vw-2rem)] rounded-full border border-white/20 bg-[#080c1a]/95 px-4 sm:px-5 py-2.5 text-xs md:text-sm font-medium text-white shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl pointer-events-none"
         >
           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-mint text-[10px] font-bold text-neutral-900 shadow-[0_0_8px_rgba(87,219,150,0.8)]">
             ✓
