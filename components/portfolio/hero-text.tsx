@@ -38,7 +38,7 @@ export const HeroText: FC = () => {
         </h1>
 
         <p
-          className="reveal text-3xl md:text-4xl xl:text-[2.85rem] 2xl:text-5xl font-bold mt-1.5 text-gradient leading-[1.15]"
+          className="reveal text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-bold mt-1.5 text-gradient leading-[1.15]"
           style={delay(0.19)}
         >
           {t.hero.role} <br />
@@ -48,12 +48,12 @@ export const HeroText: FC = () => {
         <div className="reveal max-w-full my-0.5" style={delay(0.26)}>
           <FlipWords
             words={[...t.hero.flipWords]}
-            className="font-black text-white text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl leading-tight"
+            className="font-black text-white text-4xl md:text-5xl xl:text-6xl 2xl:text-8xl leading-tight"
           />
         </div>
 
         <p
-          className="reveal text-xl md:text-2xl xl:text-3xl font-semibold text-neutral-300"
+          className="reveal text-xl md:text-2xl xl:text-3xl 2xl:text-4xl font-semibold text-neutral-300"
           style={delay(0.33)}
         >
           {t.hero.subheading}

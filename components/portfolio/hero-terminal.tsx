@@ -94,7 +94,7 @@ export const HeroTerminal: FC = () => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: 1000 }}
-      className="relative w-full max-w-xl group select-none text-left"
+      className="relative w-full max-w-xl 2xl:max-w-2xl group select-none text-left"
     >
       {/* Outer Cosmic Ambient Glow */}
       <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-teal-500/10 blur-2xl opacity-60 transition-opacity duration-500 group-hover:opacity-100" />

@@ -31,7 +31,7 @@ export const Contact: FC = () => {
         <div className="absolute bottom-20 right-1/4 h-80 w-80 rounded-full bg-white/[0.02] blur-[150px]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <ContactDetails />
         <ContactForm />
       </div>
